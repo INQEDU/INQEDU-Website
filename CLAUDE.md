@@ -6,7 +6,7 @@
 - Brand: fonts Libre Baskerville (display) and Almarai (body), self-hosted in `site/assets/fonts`. Colours #F6F3EC, #ECE4DA, #B9A590, #574C3F, #36302A.
 - Eight subjects with equal emphasis on the classes pages: English A Language & Literature, English A Literature, Business Management, Economics, Geography, Psychology, Maths AA, Maths AI (all SL and HL). History is no longer offered. The homepage hero label reads "IB Tuition Specialists".
 - Geography's assessment table shows only figures common to the current and revised courses. Psychology follows the revised course (first examined May 2027); its HL Paper 2/3 weightings are not shown because they were not confirmed. Verify before adding timings.
-- Preview larger changes on a branch first: Cloudflare builds a preview for each branch.
+- OWNER RULE: never push to `main` without the owner explicitly saying so (e.g. "load it live"). Every change, however small, goes to a preview branch first; Cloudflare builds a preview for each branch.
 - Enquiries go to WhatsApp (+65 8866 5396) via `whatsapp_link()` in `build.py`, which pre-fills a message; subject pages name the subject in it. There is no contact form.
 - FAQ answers live in `FAQS` in `build.py` and appear at the bottom of the contact page (`contact.html#faq`). Do not add facts the owner has not confirmed (fees, class sizes, trial lessons, location, one-to-one lessons).
 - Homepage class photos are in `site/assets/photos/`; metadata is stripped before adding. They show students, so confirm consent with the owner before adding new ones.
