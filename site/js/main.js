@@ -29,8 +29,8 @@
     var at = 0;
     var go = function (i) {
       at = Math.max(0, Math.min(slides.length - 1, i));
-      track.style.setProperty("--i", at);
       slides.forEach(function (s, k) {
+        s.setAttribute("data-pos", k - at);
         s.classList.toggle("is-current", k === at);
         if (k === at) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
       });
