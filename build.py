@@ -359,6 +359,7 @@ def testimonials_html():
         tag = f'<span class="result">{result}</span>' if result else ""
         cards += f"""
         <figure class="testimonial">
+          <span class="t-sheen" aria-hidden="true"></span>
           {tag}
           <blockquote>{quote}</blockquote>
           <span class="t-rule" aria-hidden="true"></span>
