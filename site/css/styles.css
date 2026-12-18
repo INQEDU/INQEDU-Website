@@ -120,9 +120,9 @@ p { margin: 0; }
 /* The annotated passage */
 /* A small stack of paper: the current reading on top, two sheets peeking out behind */
 .reading-stack { position: relative; isolation: isolate; }
-.reading-stack::before, .reading-stack::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #E4DACD; border: 1px solid var(--rule); box-shadow: 0 2px 6px rgba(54, 48, 42, 0.12); }
-.reading-stack::before { transform: rotate(3.6deg) translate(14px, 10px); background: #DED3C4; }
-.reading-stack::after { transform: rotate(-2.4deg) translate(-12px, 12px); background: #E6DDD1; }
+.reading-stack::before, .reading-stack::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #E4DACD; border: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(54, 48, 42, 0.16); }
+.reading-stack::before { transform: rotate(5deg) translate(24px, 16px); background: #D9CDBC; }
+.reading-stack::after { transform: rotate(-3.4deg) translate(-20px, 18px); background: #E2D8CB; }
 .reading { margin: 0; background: var(--linen); border: 1px solid var(--rule); padding: clamp(24px, 3.4vw, 44px); position: relative; box-shadow: 0 2px 8px rgba(54, 48, 42, 0.1); }
 /* All readings share one spot, so the card stays the height of the longest and nothing jumps when it changes */
 .reading-items { display: grid; }
