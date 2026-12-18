@@ -260,7 +260,7 @@ p { margin: 0; }
 .story-body h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; }
 .story-body .story-stat { font-size: clamp(3rem, 5.5vw, 4.4rem); }
 .story-body > p:last-child { font-size: 1rem; line-height: 1.7; max-width: 34em; }
-.story-arrow { position: absolute; top: 76%; z-index: 10; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; box-shadow: 0 4px 12px rgba(54, 48, 42, 0.2); transition: transform 0.2s, background-color 0.2s; }
+.story-arrow { position: absolute; top: calc(50% - 28px); z-index: 10; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; box-shadow: 0 4px 12px rgba(54, 48, 42, 0.2); transition: transform 0.2s, background-color 0.2s; }
 .story-arrow:hover { transform: scale(1.06); background: var(--umber); }
 .story-arrow[hidden] { display: none; }
 .story-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
