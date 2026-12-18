@@ -37,8 +37,14 @@
       var current = 0;
       var show = function (i) {
         clearActive();
-        items[current].classList.remove("is-current");
-        items[current].setAttribute("aria-hidden", "true");
+        var leaving = items[current];
+        leaving.classList.add("is-leaving");
+        leaving.classList.remove("is-current");
+        leaving.setAttribute("aria-hidden", "true");
+        setTimeout(function () { leaving.classList.remove("is-leaving"); }, 500);
+        reading.classList.remove("is-turning");
+        void reading.offsetWidth; // restart the lift animation
+        reading.classList.add("is-turning");
         current = i;
         items[current].classList.add("is-current");
         items[current].removeAttribute("aria-hidden");
