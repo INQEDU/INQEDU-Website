@@ -118,7 +118,17 @@ p { margin: 0; }
 @media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; } }
 
 /* The annotated passage */
-.reading { margin: 0; background: var(--linen); border: 1px solid var(--rule); padding: clamp(24px, 3.4vw, 44px); position: relative; }
+/* A small stack of paper: the current reading on top, two sheets peeking out behind */
+.reading-stack { position: relative; isolation: isolate; }
+.reading-stack::before, .reading-stack::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #E4DACD; border: 1px solid var(--rule); box-shadow: 0 1px 3px rgba(54, 48, 42, 0.08); }
+.reading-stack::before { transform: rotate(2.4deg) translate(6px, 4px); }
+.reading-stack::after { transform: rotate(-1.3deg) translate(-4px, 6px); background: #E9E1D6; }
+.reading { margin: 0; background: var(--linen); border: 1px solid var(--rule); padding: clamp(24px, 3.4vw, 44px); position: relative; box-shadow: 0 2px 8px rgba(54, 48, 42, 0.1); }
+/* All readings share one spot, so the card stays the height of the longest and nothing jumps when it changes */
+.reading-items { display: grid; }
+.reading-item { grid-area: 1 / 1; visibility: hidden; }
+.reading-item.is-current { visibility: visible; }
+.poem--prose p { margin: 0; }
 .reading::before { content: ""; position: absolute; left: clamp(14px, 1.6vw, 22px); top: 0; bottom: 0; border-left: 1px solid rgba(185, 165, 144, 0.7); }
 .reading > * { position: relative; }
 .reading .label { display: block; margin-bottom: 1.4rem; }
@@ -129,8 +139,9 @@ p { margin: 0; }
 .poem mark {
   color: inherit; padding: 0 0.08em;
   background: linear-gradient(var(--sand), var(--sand)) left 88% / 100% 0.36em no-repeat;
-  animation: underline 0.7s ease-out backwards; transition: background-color 0.2s;
+  transition: background-color 0.2s;
 }
+.reading-item.is-current .poem mark { animation: underline 0.7s ease-out backwards; }
 .poem mark[data-n="1"] { animation-delay: 0.35s; }
 .poem mark[data-n="2"] { animation-delay: 0.85s; }
 .poem mark[data-n="3"] { animation-delay: 1.35s; }

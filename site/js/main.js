@@ -11,21 +11,44 @@
     });
   }
 
-  // Annotated passage: link each note to the words it explains
+  // Annotated passages: link each note to the words it explains, and show
+  // the next reading every 15 seconds
   var reading = document.querySelector(".reading");
   if (reading) {
-    var setActive = function (n, on) {
-      reading.querySelectorAll('[data-n="' + n + '"]').forEach(function (el) {
-        el.classList.toggle("is-active", on);
-      });
+    var items = reading.querySelectorAll(".reading-item");
+    var clearActive = function () {
+      reading.querySelectorAll(".is-active").forEach(function (el) { el.classList.remove("is-active"); });
     };
-    reading.querySelectorAll("[data-n]").forEach(function (el) {
-      var n = el.getAttribute("data-n");
-      el.addEventListener("mouseenter", function () { setActive(n, true); });
-      el.addEventListener("mouseleave", function () { setActive(n, false); });
-      el.addEventListener("focus", function () { setActive(n, true); });
-      el.addEventListener("blur", function () { setActive(n, false); });
+    items.forEach(function (item) {
+      var setActive = function (n, on) {
+        item.querySelectorAll('[data-n="' + n + '"]').forEach(function (el) {
+          el.classList.toggle("is-active", on);
+        });
+      };
+      item.querySelectorAll("[data-n]").forEach(function (el) {
+        var n = el.getAttribute("data-n");
+        el.addEventListener("mouseenter", function () { setActive(n, true); });
+        el.addEventListener("mouseleave", function () { setActive(n, false); });
+        el.addEventListener("focus", function () { setActive(n, true); });
+        el.addEventListener("blur", function () { setActive(n, false); });
+      });
     });
+    if (items.length > 1) {
+      var current = 0;
+      var show = function (i) {
+        clearActive();
+        items[current].classList.remove("is-current");
+        items[current].setAttribute("aria-hidden", "true");
+        current = i;
+        items[current].classList.add("is-current");
+        items[current].removeAttribute("aria-hidden");
+      };
+      setInterval(function () {
+        // hold still while someone is reading the notes with the keyboard
+        if (reading.contains(document.activeElement)) return;
+        show((current + 1) % items.length);
+      }, 15000);
+    }
   }
 
 })();

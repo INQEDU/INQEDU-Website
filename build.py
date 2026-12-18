@@ -504,6 +504,91 @@ def subject_page(x):
   </div>
 </section>"""
 
+
+# ------------------------------------------------------------------ Hero close readings
+# The homepage card shows one reading at a time and moves to the next every
+# 15 seconds (site/js/main.js). Each reading has up to three numbered marks;
+# the note with the same number explains them.
+# Mapanje's poem is under copyright: keep that quotation to its two lines.
+# The others are public domain.
+READINGS = [
+    {
+        "label": "IB Paper 1, November 2026",
+        "verse": [
+            'She <mark data-n="1">hated</mark> anything <mark data-n="2">caged</mark>, fish particularly,',
+            'Fish <mark data-n="2">caged</mark> in glass boxes, ponds, <mark data-n="3">whatever</mark>;',
+        ],
+        "notes": [
+            ("hated.", "Not &ldquo;disliked&rdquo;. The poem opens on raw feeling, before we even know who she is."),
+            ("caged, twice.", "The word returns as the list grows, so confinement seems to be everywhere she looks."),
+            ("whatever.", "She cannot be bothered to finish the list. Her impatience hints at a longing for freedom the rest of the poem sets loose."),
+        ],
+        "source": "Jack Mapanje, &ldquo;The Seashells of Bridlington North Beach&rdquo;, lines 1&ndash;2",
+    },
+    {
+        "label": "Poetry",
+        "verse": [
+            '<mark data-n="1">&ldquo;Hope&rdquo;</mark> is the <mark data-n="2">thing with feathers</mark> &mdash;',
+            'That <mark data-n="3">perches</mark> in the soul &mdash;',
+        ],
+        "notes": [
+            ("&ldquo;Hope&rdquo;, in quotation marks.", "Dickinson holds the word up to be looked at, as if she is about to define it."),
+            ("thing with feathers.", "She never says &ldquo;bird&rdquo;. The plain word &ldquo;thing&rdquo; leaves us to complete the metaphor ourselves."),
+            ("perches.", "A light word. Hope does not nest or settle here; it rests, and could fly off at any moment."),
+        ],
+        "source": "Emily Dickinson, &ldquo;&lsquo;Hope&rsquo; is the thing with feathers&rdquo;, lines 1&ndash;2",
+    },
+    {
+        "label": "Drama",
+        "verse": [
+            '<mark data-n="1">Tomorrow, and tomorrow, and tomorrow</mark>,',
+            '<mark data-n="2">Creeps</mark> in this <mark data-n="3">petty pace</mark> from day to day',
+        ],
+        "notes": [
+            ("tomorrow, three times.", "Macbeth has just heard that his wife is dead. The repetition drags, so the future stretches out with nothing in it."),
+            ("creeps.", "Not &ldquo;passes&rdquo; or &ldquo;runs&rdquo;. Time moves like something small and slow, close to the ground."),
+            ("petty pace.", "The repeated <em>p</em> sounds mimic small, plodding steps. Each day now feels trivial to him."),
+        ],
+        "source": "William Shakespeare, <cite>Macbeth</cite>, Act 5, Scene 5",
+    },
+    {
+        "label": "Speech",
+        "prose": 'But, <mark data-n="1">in a larger sense</mark>, <mark data-n="2">we can not</mark> dedicate &mdash; <mark data-n="2">we can not</mark> consecrate &mdash; <mark data-n="2">we can not</mark> hallow &mdash; <mark data-n="3">this ground</mark>.',
+        "notes": [
+            ("in a larger sense.", "Lincoln turns from the ceremony in front of him to what it means, and the speech lifts with him."),
+            ("we can not, three times.", "The repetition beats like a drum, and each verb is holier than the last: dedicate, consecrate, hallow."),
+            ("this ground.", "The sentence ends on the battlefield itself, the ground his audience is standing on."),
+        ],
+        "source": "Abraham Lincoln, the Gettysburg Address, 1863",
+    },
+]
+
+
+def reading_card():
+    items = []
+    for i, r in enumerate(READINGS):
+        if "verse" in r:
+            text = '<blockquote class="poem">\n' + "\n".join(
+                f'            <span class="line">{line}</span>' for line in r["verse"]) + "\n          </blockquote>"
+        else:
+            text = f'<blockquote class="poem poem--prose"><p>{r["prose"]}</p></blockquote>'
+        notes = "\n".join(
+            f'            <li data-n="{n}" tabindex="0"><span><strong>{t}</strong> {body}</span></li>'
+            for n, (t, body) in enumerate(r["notes"], 1))
+        state = ' is-current"' if i == 0 else '" aria-hidden="true"'
+        items.append(f'''        <div class="reading-item{state}>
+          <span class="label">A close reading &middot; {r["label"]}</span>
+          {text}
+          <ol class="notes">
+{notes}
+          </ol>
+          <p class="source">{r["source"]}</p>
+        </div>''')
+    return ('    <div class="reading-stack">\n'
+            '      <figure class="reading" aria-label="Annotated passages, changing every 15 seconds">\n'
+            '        <div class="reading-items">\n' + "\n".join(items) + "\n"
+            '        </div>\n      </figure>\n    </div>')
+
 # ------------------------------------------------------------------ Home
 home = f"""<section class="hero">
   <div class="wrap">
@@ -514,19 +599,7 @@ home = f"""<section class="hero">
         <a class="btn btn--large btn--arrow" href="classes.html">Our Classes <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-    <figure class="reading" aria-label="An annotated passage">
-      <span class="label">A close reading &middot; IB Paper 1, November 2026</span>
-      <blockquote class="poem">
-        <span class="line">She <mark data-n="1">hated</mark> anything <mark data-n="2">caged</mark>, fish particularly,</span>
-        <span class="line">Fish <mark data-n="2">caged</mark> in glass boxes, ponds, <mark data-n="3">whatever</mark>;</span>
-      </blockquote>
-      <ol class="notes">
-        <li data-n="1" tabindex="0"><span><strong>hated.</strong> Not &ldquo;disliked&rdquo;. The poem opens on raw feeling, before we even know who she is.</span></li>
-        <li data-n="2" tabindex="0"><span><strong>caged, twice.</strong> The word returns as the list grows, so confinement seems to be everywhere she looks.</span></li>
-        <li data-n="3" tabindex="0"><span><strong>whatever.</strong> She cannot be bothered to finish the list. Her impatience hints at a longing for freedom the rest of the poem sets loose.</span></li>
-      </ol>
-      <p class="source">Jack Mapanje, &ldquo;The Seashells of Bridlington North Beach&rdquo;, lines 1&ndash;2</p>
-    </figure>
+{reading_card()}
   </div>
 </section>
 
