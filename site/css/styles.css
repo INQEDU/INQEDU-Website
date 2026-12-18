@@ -124,6 +124,8 @@ p { margin: 0; }
 .reading .label { display: block; margin-bottom: 1.4rem; }
 .poem { margin: 0 0 1.6rem; font-family: var(--display); font-style: italic; color: var(--ink); font-size: clamp(1.02rem, 1.45vw, 1.2rem); line-height: 1.95; }
 .poem .line { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+/* keep each line of verse on one row where there is room, so the poem keeps its shape */
+@media (min-width: 961px) { .poem { font-size: clamp(0.98rem, 1.18vw, 1.12rem); } .poem .line { white-space: nowrap; } }
 .poem mark {
   color: inherit; padding: 0 0.08em;
   background: linear-gradient(var(--sand), var(--sand)) left 88% / 100% 0.36em no-repeat;
