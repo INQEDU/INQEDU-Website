@@ -5,7 +5,6 @@ Edit the page text below, or add a guide to GUIDES, then run again.
 The header and footer are defined once here so every page stays in step.
 """
 from pathlib import Path
-import re
 
 from subjects import GROUPS, SUBJECTS
 
@@ -565,37 +564,35 @@ READINGS = [
 ]
 
 
-def reading_card():
-    items = []
-    for i, r in enumerate(READINGS):
-        if "verse" in r:
-            text = '<blockquote class="poem">\n' + "\n".join(
-                f'            <span class="line">{line}</span>' for line in r["verse"]) + "\n          </blockquote>"
-        else:
-            text = f'<blockquote class="poem poem--prose"><p>{r["prose"]}</p></blockquote>'
-        notes = "\n".join(
-            f'            <li data-n="{n}" tabindex="0"><span><strong>{t}</strong> {body}</span></li>'
-            for n, (t, body) in enumerate(r["notes"], 1))
-        state = ' is-current"' if i == 0 else '" aria-hidden="true"'
-        items.append(f'''        <div class="reading-item{state}>
+def reading_body(r, focusable=True):
+    if "verse" in r:
+        text = '<blockquote class="poem">\n' + "\n".join(
+            f'            <span class="line">{line}</span>' for line in r["verse"]) + "\n          </blockquote>"
+    else:
+        text = f'<blockquote class="poem poem--prose"><p>{r["prose"]}</p></blockquote>'
+    tab = ' tabindex="0"' if focusable else ""
+    notes = "\n".join(
+        f'            <li data-n="{n}"{tab}><span><strong>{t}</strong> {body}</span></li>'
+        for n, (t, body) in enumerate(r["notes"], 1))
+    return f'''
           <span class="label">A close reading &middot; {r["label"]}</span>
           {text}
           <ol class="notes">
 {notes}
           </ol>
           <p class="source">{r["source"]}</p>
-        </div>''')
-    # Two sheets behind the card, filled with faint notes from the other readings
-    # so the edges that peek out look like real pages of annotation.
-    def sheet_text(order):
-        parts = []
-        for r in order:
-            lines = r.get("verse") or [r["prose"]]
-            parts.append(" / ".join(re.sub(r"<[^>]+>", "", l) for l in lines))
-            parts += [re.sub(r"<[^>]+>", "", t + " " + body) for t, body in r["notes"]]
-        return " ".join(parts * 3)
+        '''
+
+
+def reading_card():
+    items = []
+    for i, r in enumerate(READINGS):
+        state = ' is-current"' if i == 0 else '" aria-hidden="true"'
+        items.append(f'        <div class="reading-item{state}>{reading_body(r)}</div>')
+    # Two sheets behind the card, laid out like the card itself and showing the
+    # next two readings (main.js keeps them in step as the card changes).
     sheets = "".join(
-        f'      <div class="sheet sheet--{k}" aria-hidden="true"><p>{sheet_text(READINGS[k:] + READINGS[:k])}</p></div>\n'
+        f'      <div class="sheet sheet--{k}" aria-hidden="true" inert><div class="sheet-page">{reading_body(READINGS[k % len(READINGS)], False)}</div></div>\n'
         for k in (1, 2))
     return ('    <div class="reading-stack">\n' + sheets +
             '      <figure class="reading" aria-label="Annotated passages, changing every 15 seconds">\n'

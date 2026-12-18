@@ -42,6 +42,10 @@
         current = i;
         items[current].classList.add("is-current");
         items[current].removeAttribute("aria-hidden");
+        // the sheets behind show the next two readings
+        document.querySelectorAll(".sheet-page").forEach(function (page, k) {
+          page.innerHTML = items[(current + k + 1) % items.length].innerHTML;
+        });
       };
       setInterval(function () {
         // hold still while someone is reading the notes with the keyboard

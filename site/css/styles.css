@@ -121,7 +121,14 @@ p { margin: 0; }
 /* A small stack of paper: the current reading on top, two sheets peeking out behind */
 .reading-stack { position: relative; isolation: isolate; }
 .sheet { position: absolute; inset: 0; z-index: -1; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(54, 48, 42, 0.16); }
-.sheet p { margin: 0; padding: 14px 12px; font-size: 0.72rem; line-height: 1.75; text-align: justify; color: rgba(87, 76, 63, 0.42); hyphens: auto; }
+/* text runs close to the sheet edges so it shows where the sheet peeks out */
+.sheet { padding: clamp(24px, 3.4vw, 44px) 12px clamp(24px, 3.4vw, 44px) 16px; }
+.sheet--1 { padding-top: clamp(16px, 2.2vw, 28px); }
+.sheet::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; border-left: 1px solid rgba(185, 165, 144, 0.7); }
+.sheet-page { opacity: 0.6; }
+.sheet-page .notes li { text-align: justify; hyphens: auto; }
+.sheet-page .source { text-align: right; }
+.sheet-page .label { display: block; margin-bottom: 1.4rem; }
 .sheet--1 { transform: rotate(5deg) translate(24px, 16px); background: #D9CDBC; }
 .sheet--2 { transform: rotate(-3.4deg) translate(-20px, 18px); background: #E2D8CB; }
 .reading-stack::before { transform: rotate(5deg) translate(24px, 16px); background: #D9CDBC; }
