@@ -1,6 +1,23 @@
 // Ink & Quill (INQEDU) — site behaviour
 
 (function () {
+  document.documentElement.classList.add("js");
+
+  // Our story: fill in the dot grid when the section scrolls into view
+  var story = document.querySelector(".story");
+  if (story) {
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { story.classList.add("is-seen"); seen.disconnect(); }
+        });
+      }, { threshold: 0.25 });
+      seen.observe(story.querySelector(".story-path") || story);
+    } else {
+      story.classList.add("is-seen");
+    }
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");

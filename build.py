@@ -626,27 +626,64 @@ home = f"""<section class="hero">
     <ol class="story-path">
       <li>
         <span class="story-num">01</span>
+        <div class="story-card">
+        <div class="story-visual"><svg class="dot-grid" viewBox="0 0 200 134" role="img" aria-label="A grid of 100 dots with fewer than seven filled in"><defs><linearGradient id="half-fill"><stop offset="50%" stop-color="#36302A"/><stop offset="50%" stop-color="#36302A" stop-opacity="0"/></linearGradient></defs><circle cx="37" cy="9" r="4.2" class="on" style="--i:0"/><circle cx="51" cy="9" r="4.2" class="on" style="--i:1"/><circle cx="65" cy="9" r="4.2" class="on" style="--i:2"/><circle cx="79" cy="9" r="4.2" class="on" style="--i:3"/><circle cx="93" cy="9" r="4.2" class="on" style="--i:4"/><circle cx="107" cy="9" r="4.2" class="on" style="--i:5"/><circle cx="121" cy="9" r="4.2" class="half" style="--i:6"/><circle cx="135" cy="9" r="4.2" style="--i:7"/><circle cx="149" cy="9" r="4.2" style="--i:8"/><circle cx="163" cy="9" r="4.2" style="--i:9"/><circle cx="37" cy="22" r="4.2" style="--i:10"/><circle cx="51" cy="22" r="4.2" style="--i:11"/><circle cx="65" cy="22" r="4.2" style="--i:12"/><circle cx="79" cy="22" r="4.2" style="--i:13"/><circle cx="93" cy="22" r="4.2" style="--i:14"/><circle cx="107" cy="22" r="4.2" style="--i:15"/><circle cx="121" cy="22" r="4.2" style="--i:16"/><circle cx="135" cy="22" r="4.2" style="--i:17"/><circle cx="149" cy="22" r="4.2" style="--i:18"/><circle cx="163" cy="22" r="4.2" style="--i:19"/><circle cx="37" cy="35" r="4.2" style="--i:20"/><circle cx="51" cy="35" r="4.2" style="--i:21"/><circle cx="65" cy="35" r="4.2" style="--i:22"/><circle cx="79" cy="35" r="4.2" style="--i:23"/><circle cx="93" cy="35" r="4.2" style="--i:24"/><circle cx="107" cy="35" r="4.2" style="--i:25"/><circle cx="121" cy="35" r="4.2" style="--i:26"/><circle cx="135" cy="35" r="4.2" style="--i:27"/><circle cx="149" cy="35" r="4.2" style="--i:28"/><circle cx="163" cy="35" r="4.2" style="--i:29"/><circle cx="37" cy="48" r="4.2" style="--i:30"/><circle cx="51" cy="48" r="4.2" style="--i:31"/><circle cx="65" cy="48" r="4.2" style="--i:32"/><circle cx="79" cy="48" r="4.2" style="--i:33"/><circle cx="93" cy="48" r="4.2" style="--i:34"/><circle cx="107" cy="48" r="4.2" style="--i:35"/><circle cx="121" cy="48" r="4.2" style="--i:36"/><circle cx="135" cy="48" r="4.2" style="--i:37"/><circle cx="149" cy="48" r="4.2" style="--i:38"/><circle cx="163" cy="48" r="4.2" style="--i:39"/><circle cx="37" cy="61" r="4.2" style="--i:40"/><circle cx="51" cy="61" r="4.2" style="--i:41"/><circle cx="65" cy="61" r="4.2" style="--i:42"/><circle cx="79" cy="61" r="4.2" style="--i:43"/><circle cx="93" cy="61" r="4.2" style="--i:44"/><circle cx="107" cy="61" r="4.2" style="--i:45"/><circle cx="121" cy="61" r="4.2" style="--i:46"/><circle cx="135" cy="61" r="4.2" style="--i:47"/><circle cx="149" cy="61" r="4.2" style="--i:48"/><circle cx="163" cy="61" r="4.2" style="--i:49"/><circle cx="37" cy="74" r="4.2" style="--i:50"/><circle cx="51" cy="74" r="4.2" style="--i:51"/><circle cx="65" cy="74" r="4.2" style="--i:52"/><circle cx="79" cy="74" r="4.2" style="--i:53"/><circle cx="93" cy="74" r="4.2" style="--i:54"/><circle cx="107" cy="74" r="4.2" style="--i:55"/><circle cx="121" cy="74" r="4.2" style="--i:56"/><circle cx="135" cy="74" r="4.2" style="--i:57"/><circle cx="149" cy="74" r="4.2" style="--i:58"/><circle cx="163" cy="74" r="4.2" style="--i:59"/><circle cx="37" cy="87" r="4.2" style="--i:60"/><circle cx="51" cy="87" r="4.2" style="--i:61"/><circle cx="65" cy="87" r="4.2" style="--i:62"/><circle cx="79" cy="87" r="4.2" style="--i:63"/><circle cx="93" cy="87" r="4.2" style="--i:64"/><circle cx="107" cy="87" r="4.2" style="--i:65"/><circle cx="121" cy="87" r="4.2" style="--i:66"/><circle cx="135" cy="87" r="4.2" style="--i:67"/><circle cx="149" cy="87" r="4.2" style="--i:68"/><circle cx="163" cy="87" r="4.2" style="--i:69"/><circle cx="37" cy="100" r="4.2" style="--i:70"/><circle cx="51" cy="100" r="4.2" style="--i:71"/><circle cx="65" cy="100" r="4.2" style="--i:72"/><circle cx="79" cy="100" r="4.2" style="--i:73"/><circle cx="93" cy="100" r="4.2" style="--i:74"/><circle cx="107" cy="100" r="4.2" style="--i:75"/><circle cx="121" cy="100" r="4.2" style="--i:76"/><circle cx="135" cy="100" r="4.2" style="--i:77"/><circle cx="149" cy="100" r="4.2" style="--i:78"/><circle cx="163" cy="100" r="4.2" style="--i:79"/><circle cx="37" cy="113" r="4.2" style="--i:80"/><circle cx="51" cy="113" r="4.2" style="--i:81"/><circle cx="65" cy="113" r="4.2" style="--i:82"/><circle cx="79" cy="113" r="4.2" style="--i:83"/><circle cx="93" cy="113" r="4.2" style="--i:84"/><circle cx="107" cy="113" r="4.2" style="--i:85"/><circle cx="121" cy="113" r="4.2" style="--i:86"/><circle cx="135" cy="113" r="4.2" style="--i:87"/><circle cx="149" cy="113" r="4.2" style="--i:88"/><circle cx="163" cy="113" r="4.2" style="--i:89"/><circle cx="37" cy="126" r="4.2" style="--i:90"/><circle cx="51" cy="126" r="4.2" style="--i:91"/><circle cx="65" cy="126" r="4.2" style="--i:92"/><circle cx="79" cy="126" r="4.2" style="--i:93"/><circle cx="93" cy="126" r="4.2" style="--i:94"/><circle cx="107" cy="126" r="4.2" style="--i:95"/><circle cx="121" cy="126" r="4.2" style="--i:96"/><circle cx="135" cy="126" r="4.2" style="--i:97"/><circle cx="149" cy="126" r="4.2" style="--i:98"/><circle cx="163" cy="126" r="4.2" style="--i:99"/></svg></div>
         <p class="story-step">The problem</p>
         <p class="story-stat">&lt;7%</p>
         <p>Our head tutor, Lucas, saw how many students struggled to score in IB Language &amp; Literature. Fewer than 7% of students achieve a 7, at SL or HL.</p>
+        </div>
       </li>
       <li>
         <span class="story-num">02</span>
+        <div class="story-card">
+        <div class="story-visual"><svg viewBox="0 0 200 134" aria-hidden="true">
+          <g fill="none" stroke="#574C3F" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="44" y="12" width="112" height="112" rx="2"/>
+            <path d="M44 48h112M44 86h112"/>
+            <g stroke="#B9A590" stroke-dasharray="3 3" stroke-width="1.1"><rect x="54" y="20" width="10" height="28"/><rect x="66" y="24" width="9" height="24"/><rect x="77" y="20" width="11" height="28"/><rect x="104" y="58" width="10" height="28"/><rect x="116" y="56" width="9" height="30"/><rect x="128" y="60" width="10" height="26"/><rect x="92" y="94" width="10" height="30"/><rect x="104" y="98" width="9" height="26"/><rect x="138" y="94" width="10" height="30"/></g>
+          </g>
+          <g fill="#B9A590" stroke="#574C3F" stroke-width="1.4" stroke-linejoin="round">
+            <rect x="56" y="94" width="11" height="30" rx="1"/><rect x="69" y="98" width="9" height="26" rx="1"/>
+            <path d="M60 86 L78 62 L86 68 L68 86 Z"/>
+          </g>
+          <path d="M59 103h5M59 107h5M71 106h4" fill="none" stroke="#574C3F" stroke-width="1" stroke-linecap="round"/>
+        </svg></div>
         <p class="story-step">The gap</p>
         <h3>Few places to turn</h3>
         <p>Students lacked good resources and people to reach out to. In the small world of IB tuition, few centres offered a tailored approach where students could grow both their skill and their love for the subject.</p>
+        </div>
       </li>
       <li>
         <span class="story-num">03</span>
+        <div class="story-card">
+        <div class="story-visual"><svg viewBox="0 0 200 134" aria-hidden="true">
+          <g fill="none" stroke="#B9A590" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 4"><path d="M100 54 V30M86 56 L72 36M114 56 L128 36M76 62 L56 52M124 62 L144 52"/></g>
+          <g fill="#F6F3EC" stroke="#574C3F" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M100 74 C86 64 66 62 46 68 V116 C66 110 86 112 100 122 Z"/>
+            <path d="M100 74 C114 64 134 62 154 68 V116 C134 110 114 112 100 122 Z"/>
+          </g>
+          <path d="M100 74 V122" stroke="#574C3F" stroke-width="1.4"/>
+          <g fill="none" stroke="#B9A590" stroke-width="1.1" stroke-linecap="round"><path d="M56 80 C70 76 82 77 92 82M56 89 C70 85 82 86 92 91M56 98 C70 94 82 95 92 100M108 82 C118 77 130 76 144 80M108 91 C118 86 130 85 144 89M108 100 C118 95 130 94 144 98"/></g>
+          <g fill="#B9A590" stroke="#574C3F" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M34 14 h34 a5 5 0 0 1 5 5 v14 a5 5 0 0 1 -5 5 h-20 l-8 7 v-7 h-6 a5 5 0 0 1 -5 -5 v-14 a5 5 0 0 1 5 -5 z"/>
+          </g>
+          <path d="M41 22h24M41 28h16" fill="none" stroke="#574C3F" stroke-width="1.2" stroke-linecap="round"/>
+          <g fill="none" stroke="#574C3F" stroke-width="1.3"><circle cx="150" cy="26" r="14" fill="#B9A590"/><ellipse cx="150" cy="26" rx="6" ry="14"/><path d="M136 26h28M139 18h22M139 34h22"/></g>
+          <g fill="#574C3F"><circle cx="100" cy="24" r="2"/><circle cx="64" cy="32" r="1.4" fill="#B9A590"/></g>
+        </svg></div>
         <p class="story-step">The insight</p>
         <h3>Humanities must be experienced</h3>
         <p>Lucas found that Language &amp; Literature, like the other humanities, cannot be learned from textbooks alone. His lessons draw on real-life contexts, so students see why what they learn matters.</p>
+        </div>
       </li>
       <li>
         <span class="story-num">04</span>
+        <div class="story-card">
+        <div class="story-visual"><img src="assets/emblem.png" alt="" width="196" height="240" loading="lazy"></div>
         <p class="story-step">The centre</p>
         <h3>Ink &amp; Quill</h3>
         <p>We started the centre to share this way of teaching and learning, in the hope that more students fall in love with the humanities.</p>
+        </div>
       </li>
     </ol>
     <div class="pedagogy">
