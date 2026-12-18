@@ -361,7 +361,8 @@ def testimonials_html():
         <figure class="testimonial">
           {tag}
           <blockquote>{quote}</blockquote>
-          <figcaption><strong>{name}</strong><span>{school}</span></figcaption>
+          <span class="t-rule" aria-hidden="true"></span>
+          <figcaption><span class="t-seal" aria-hidden="true">{name.strip()[0]}</span><span class="t-who"><strong>{name}</strong><span>{school}</span></span></figcaption>
         </figure>"""
     return f"""<section class="band band--linen">
   <div class="wrap">
