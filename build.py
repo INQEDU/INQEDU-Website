@@ -5,6 +5,7 @@ Edit the page text below, or add a guide to GUIDES, then run again.
 The header and footer are defined once here so every page stays in step.
 """
 from pathlib import Path
+import re
 
 from subjects import GROUPS, SUBJECTS
 
@@ -584,7 +585,19 @@ def reading_card():
           </ol>
           <p class="source">{r["source"]}</p>
         </div>''')
-    return ('    <div class="reading-stack">\n'
+    # Two sheets behind the card, filled with faint notes from the other readings
+    # so the edges that peek out look like real pages of annotation.
+    def sheet_text(order):
+        parts = []
+        for r in order:
+            lines = r.get("verse") or [r["prose"]]
+            parts.append(" / ".join(re.sub(r"<[^>]+>", "", l) for l in lines))
+            parts += [re.sub(r"<[^>]+>", "", t + " " + body) for t, body in r["notes"]]
+        return " ".join(parts * 3)
+    sheets = "".join(
+        f'      <div class="sheet sheet--{k}" aria-hidden="true"><p>{sheet_text(READINGS[k:] + READINGS[:k])}</p></div>\n'
+        for k in (1, 2))
+    return ('    <div class="reading-stack">\n' + sheets +
             '      <figure class="reading" aria-label="Annotated passages, changing every 15 seconds">\n'
             '        <div class="reading-items">\n' + "\n".join(items) + "\n"
             '        </div>\n      </figure>\n    </div>')
@@ -927,6 +940,7 @@ page("contact.html", "Contact Ink &amp; Quill",
      contact, "contact.html")
 
 # --------------------------------------------------------- Search engines
+import re
 import datetime
 today = datetime.date.today().isoformat()
 urls = "".join(f"  <url><loc>{clean_url(pth)}</loc><lastmod>{today}</lastmod></url>\n" for pth in BUILT_PAGES)

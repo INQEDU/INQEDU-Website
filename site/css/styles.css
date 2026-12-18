@@ -120,7 +120,10 @@ p { margin: 0; }
 /* The annotated passage */
 /* A small stack of paper: the current reading on top, two sheets peeking out behind */
 .reading-stack { position: relative; isolation: isolate; }
-.reading-stack::before, .reading-stack::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #E4DACD; border: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(54, 48, 42, 0.16); }
+.sheet { position: absolute; inset: 0; z-index: -1; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(54, 48, 42, 0.16); }
+.sheet p { margin: 0; padding: 14px 12px; font-size: 0.72rem; line-height: 1.75; text-align: justify; color: rgba(87, 76, 63, 0.42); hyphens: auto; }
+.sheet--1 { transform: rotate(5deg) translate(24px, 16px); background: #D9CDBC; }
+.sheet--2 { transform: rotate(-3.4deg) translate(-20px, 18px); background: #E2D8CB; }
 .reading-stack::before { transform: rotate(5deg) translate(24px, 16px); background: #D9CDBC; }
 .reading-stack::after { transform: rotate(-3.4deg) translate(-20px, 18px); background: #E2D8CB; }
 .reading { margin: 0; background: var(--linen); border: 1px solid var(--rule); padding: clamp(24px, 3.4vw, 44px); position: relative; box-shadow: 0 2px 8px rgba(54, 48, 42, 0.1); }
