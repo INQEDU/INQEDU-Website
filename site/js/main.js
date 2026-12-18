@@ -18,6 +18,50 @@
     }
   }
 
+  // Our story carousel: arrows, chained tabs, swipe and arrow keys
+  var carousel = document.querySelector(".story-carousel");
+  if (carousel) {
+    var track = carousel.querySelector(".story-track");
+    var slides = carousel.querySelectorAll(".story-slide");
+    var tabs = carousel.querySelectorAll(".story-chain button");
+    var prev = carousel.querySelector(".story-arrow--prev");
+    var next = carousel.querySelector(".story-arrow--next");
+    var at = 0;
+    var go = function (i) {
+      at = Math.max(0, Math.min(slides.length - 1, i));
+      track.style.setProperty("--i", at);
+      slides.forEach(function (s, k) {
+        s.classList.toggle("is-current", k === at);
+        if (k === at) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+      });
+      tabs.forEach(function (t, k) {
+        if (k === at) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current");
+      });
+      // first card: only the right button; last card: only the left
+      prev.hidden = at === 0;
+      next.hidden = at === slides.length - 1;
+    };
+    prev.addEventListener("click", function () { go(at - 1); if (prev.hidden) next.focus(); });
+    next.addEventListener("click", function () { go(at + 1); if (next.hidden) prev.focus(); });
+    tabs.forEach(function (t, k) { t.addEventListener("click", function () { go(k); }); });
+    slides.forEach(function (s, k) {
+      s.addEventListener("click", function () { if (k !== at) go(k); });
+    });
+    carousel.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { go(at + 1); }
+      if (e.key === "ArrowLeft") { go(at - 1); }
+    });
+    var startX = null;
+    var viewport = carousel.querySelector(".story-viewport");
+    viewport.addEventListener("pointerdown", function (e) { startX = e.clientX; });
+    viewport.addEventListener("pointerup", function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1));
+    });
+    go(0);
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
