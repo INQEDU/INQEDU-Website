@@ -53,11 +53,29 @@
           page.innerHTML = items[(current + k + 1) % items.length].innerHTML;
         });
       };
-      setInterval(function () {
-        // hold still while someone is reading the notes with the keyboard
-        if (reading.contains(document.activeElement)) return;
-        show((current + 1) % items.length);
-      }, 15000);
+      var timer = null;
+      var start = function () {
+        timer = setInterval(function () {
+          // hold still while someone is reading the notes with the keyboard
+          var focused = document.activeElement;
+          if (focused && focused.closest && focused.closest(".reading-item")) return;
+          show((current + 1) % items.length);
+        }, 15000);
+      };
+      start();
+      // pause button: stops the rotation until pressed again
+      var pause = reading.querySelector(".reading-pause");
+      if (pause) {
+        pause.addEventListener("click", function () {
+          var paused = pause.getAttribute("aria-pressed") !== "true";
+          pause.setAttribute("aria-pressed", paused ? "true" : "false");
+          pause.setAttribute("aria-label", paused ? "Play the readings" : "Pause the readings");
+          pause.title = paused ? "Play" : "Pause";
+          clearInterval(timer);
+          if (!paused) start();
+        });
+        pause.title = "Pause";
+      }
     }
   }
 

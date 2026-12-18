@@ -596,6 +596,10 @@ def reading_card():
         for k in (1, 2))
     return ('    <div class="reading-stack">\n' + sheets +
             '      <figure class="reading" aria-label="Annotated passages, changing every 15 seconds">\n'
+            '        <button class="reading-pause" type="button" aria-pressed="false" aria-label="Pause the readings">'
+            '<svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.6"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.6"/></svg>'
+            '<svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>'
+            '</button>\n'
             '        <div class="reading-items">\n' + "\n".join(items) + "\n"
             '        </div>\n      </figure>\n    </div>')
 
