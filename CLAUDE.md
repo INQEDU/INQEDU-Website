@@ -3,6 +3,7 @@
 - Static site, no framework. Page text lives in `build.py`; subject pages (including class slots) are generated from `subjects.py`; run `python3 build.py` after editing it, and commit `build.py` and the regenerated `site/` together.
 - `site/css/styles.css`, `site/js/main.js` and `site/assets/` are hand-edited, not generated.
 - Cloudflare deploys the `site/` folder from `main`. There is no build step on Cloudflare.
+- Header emblem: `site/assets/emblem.png` (owner's I&Q framed emblem, trimmed, 196x240). The footer, favicon and link-preview image still use the older `logo.png`/`favicon.png`.
 - Brand: fonts Libre Baskerville (display) and Almarai (body), self-hosted in `site/assets/fonts`. Colours #F6F3EC, #ECE4DA, #B9A590, #574C3F, #36302A.
 - Eight subjects with equal emphasis on the classes pages: English A Language & Literature, English A Literature, Business Management, Economics, Geography, Psychology, Maths AA, Maths AI (all SL and HL). History is no longer offered. The homepage hero label reads "IB Tuition Specialists".
 - Geography's assessment table shows only figures common to the current and revised courses. Psychology follows the revised course (first examined May 2027); its HL Paper 2/3 weightings are not shown because they were not confirmed. Verify before adding timings.

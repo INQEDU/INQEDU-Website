@@ -114,7 +114,7 @@ def page(path, title, description, body, current, root=""):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{root}index.html" aria-label="Ink and Quill home">
-      <img src="{root}assets/mark.png" alt="" width="61" height="50">
+      <img src="{root}assets/emblem.png" alt="" width="196" height="240">
       <span class="brand-name">{BRAND}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
