@@ -624,12 +624,6 @@ home = f"""<section class="hero">
       <p class="measure">Ink &amp; Quill began with one subject, and one question: why do so many capable students struggle to score in it?</p>
     </div>
     <div class="story-carousel" aria-roledescription="carousel" aria-label="Our story in four steps">
-      <ol class="story-chain">
-      <li><button type="button" data-go="0" aria-label="Go to step 01: The problem" aria-current="step">01</button></li>
-      <li><button type="button" data-go="1" aria-label="Go to step 02: The gap">02</button></li>
-      <li><button type="button" data-go="2" aria-label="Go to step 03: The insight">03</button></li>
-      <li><button type="button" data-go="3" aria-label="Go to step 04: The centre">04</button></li>
-      </ol>
       <div class="story-viewport">
         <ol class="story-track">
         <li class="story-slide is-current" aria-roledescription="slide" aria-label="01 of 04: The problem">
