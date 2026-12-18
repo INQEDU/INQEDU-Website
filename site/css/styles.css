@@ -319,6 +319,9 @@ p { margin: 0; }
 .testimonial figcaption { display: flex; align-items: center; gap: 14px; }
 .t-seal { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #FFFBEE 0%, #F1E2B8 45%, #D6BB7A 100%); border: 1px solid #A68443; box-shadow: inset 0 0 0 3px rgba(255, 250, 235, 0.5), inset 0 0 0 4px rgba(166, 132, 67, 0.35); font-family: var(--display); font-style: italic; font-size: 1.25rem; color: #3E3220; line-height: 1; padding-bottom: 2px; text-shadow: 0 1px 0 rgba(255, 250, 235, 0.75); }
 .t-who { display: flex; flex-direction: column; gap: 0.15rem; }
+.testimonial figcaption { flex-wrap: wrap; }
+.t-stars { margin-left: auto; display: flex; gap: 3px; }
+.t-stars svg { width: 16px; height: 16px; fill: #C9A24B; stroke: #8A6A2A; stroke-width: 0.8; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(255, 250, 235, 0.8)); }
 .testimonial figcaption strong { font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
 .t-who > span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5A33; }
 /* a band of light sweeps across each card every few seconds, at staggered times */

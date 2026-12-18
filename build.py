@@ -363,7 +363,7 @@ def testimonials_html():
           {tag}
           <blockquote>{quote}</blockquote>
           <span class="t-rule" aria-hidden="true"></span>
-          <figcaption><span class="t-seal" aria-hidden="true">{name.strip()[0]}</span><span class="t-who"><strong>{name}</strong><span>{school}</span></span></figcaption>
+          <figcaption><span class="t-seal" aria-hidden="true">{name.strip()[0]}</span><span class="t-who"><strong>{name}</strong><span>{school}</span></span><span class="t-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.95 1.15 5.72L10 14.38l-5.13 2.87 1.15-5.72L1.73 7.58l5.8-.68z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.95 1.15 5.72L10 14.38l-5.13 2.87 1.15-5.72L1.73 7.58l5.8-.68z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.95 1.15 5.72L10 14.38l-5.13 2.87 1.15-5.72L1.73 7.58l5.8-.68z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.95 1.15 5.72L10 14.38l-5.13 2.87 1.15-5.72L1.73 7.58l5.8-.68z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.95 1.15 5.72L10 14.38l-5.13 2.87 1.15-5.72L1.73 7.58l5.8-.68z"/></svg></span></figcaption>
         </figure>"""
     return f"""<section class="band band--linen">
   <div class="wrap">
