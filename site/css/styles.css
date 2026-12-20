@@ -515,14 +515,15 @@ textarea { min-height: 150px; resize: vertical; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Classes page: three square feature cards under the heading */
-.class-features { list-style: none; margin: clamp(28px, 3.4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); max-width: 900px; }
-.class-feature { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 1.4vw, 16px); padding: clamp(16px, 2vw, 26px); background: var(--linen); border: 1px solid var(--rule); position: relative; text-align: center; }
-.class-feature::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(185, 165, 144, 0.45); pointer-events: none; }
-.class-feature-art svg { width: clamp(72px, 10vw, 120px); height: auto; display: block; }
-.class-feature p { margin: 0; font-family: var(--display); font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.25; color: var(--ink); }
-@media (max-width: 560px) {
-  .class-features { grid-template-columns: 1fr; }
-  .class-feature { aspect-ratio: auto; flex-direction: row; justify-content: flex-start; text-align: left; padding: 16px 20px; gap: 18px; }
-  .class-feature-art svg { width: 64px; }
+/* Classes page: three small square feature cards under the heading */
+.class-features { list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 142px)); gap: clamp(10px, 1.4vw, 16px); }
+.class-feature { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--linen); border: 1px solid var(--rule); position: relative; text-align: center; }
+.class-feature::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(185, 165, 144, 0.45); pointer-events: none; }
+.class-feature-art svg { width: 56px; height: auto; display: block; }
+.class-feature p { margin: 0; font-family: var(--display); font-size: 0.82rem; line-height: 1.25; color: var(--ink); }
+@media (max-width: 420px) {
+  .class-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .class-feature { padding: 8px; gap: 6px; }
+  .class-feature-art svg { width: 42px; }
+  .class-feature p { font-size: 0.72rem; }
 }
