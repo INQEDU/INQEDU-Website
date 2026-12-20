@@ -740,7 +740,7 @@ page("index.html", "Ink &amp; Quill | IB Tuition Specialists in Singapore",
      home, "index.html")
 
 # --------------------------------------------------------------- Classes
-classes = f"""<section class="page-head">
+classes = f"""<section class="page-head page-head--photo">
   <div class="wrap">
     <p class="label">Classes</p>
     <h1>IB Diploma subjects</h1>
