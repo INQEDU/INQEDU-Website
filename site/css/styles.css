@@ -354,15 +354,15 @@ p { margin: 0; }
 .subject-groups .grid-3 { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 24px); max-width: 860px; }
 .pass { --stub: 210px; --band: 46px; --mono: "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); min-height: var(--subject-h, 0px); color: var(--ink);
-  }
+  filter: drop-shadow(0 3px 7px rgba(54, 48, 42, 0.1)); }
 /* the main section and the stub are two separate pieces of card, so the stub can tear away */
-.pass-main, .pass-stub { display: flex; flex-direction: column; min-width: 0; background: #FBF9F4; border: 1px solid var(--rule); overflow: hidden; box-shadow: 0 3px 10px rgba(54, 48, 42, 0.07); }
+.pass-main, .pass-stub { display: flex; flex-direction: column; min-width: 0; background: #FBF9F4; border: 1px solid var(--rule); overflow: hidden; }
 .pass-main { border-right: 0; border-radius: 10px 0 0 10px; }
 .pass-stub { position: relative; z-index: 1; border-left: 2px dashed var(--sand); border-radius: 0 10px 10px 0; color: var(--ink); text-decoration: none; cursor: pointer; transform-origin: 0 100%; transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.4, 1.2), background-color 0.25s, box-shadow 0.3s; }
 .pass-stub .more { border-bottom: 0; padding-bottom: 0; text-decoration: none; }
 /* hover: the stub starts to tear away from the perforation (hinged at the bottom),
    and the whole stub lights up */
-.pass-stub:hover { transform: translate(5px, -2px) rotate(3deg); background: #F1E7D6; border-color: var(--sand); box-shadow: 0 10px 22px rgba(54, 48, 42, 0.18); }
+.pass-stub:hover { transform: translate(5px, -2px) rotate(3deg); background: #F1E7D6; border-color: var(--sand); }
 .pass-stub:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 /* header band in a deep Singapore Airlines-style navy (#00205B; no official value is published) */
 .pass-band { height: var(--band); flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #00205B; color: #FFFFFF; }
@@ -383,10 +383,10 @@ p { margin: 0; }
 .pass-stub-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 22px; }
 .pass-stub-body b { font-size: 1.5rem; }
 .pass-stub .more { align-self: flex-start; margin-top: 4px; }
-/* notches where the stub would tear off: half-circles in the page colour */
-.pass::before, .pass::after { content: ""; position: absolute; left: calc(100% - var(--stub) - 12px); width: 24px; height: 24px; border-radius: 50%; background: var(--linen); border: 1px solid var(--rule); z-index: 2; }
-.pass::before { top: -13px; border-color: transparent transparent var(--rule) var(--rule); transform: rotate(-45deg); }
-.pass::after { bottom: -13px; border-color: var(--rule) var(--rule) transparent transparent; transform: rotate(-45deg); }
+/* notches where the stub tears off: each piece has its own half-notch cut out,
+   so both keep their shape when the stub peels away */
+.pass-main { --n: 12px; -webkit-mask: radial-gradient(circle var(--n) at 100% 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) top / 100% 51% no-repeat, radial-gradient(circle var(--n) at 100% 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) bottom / 100% 51% no-repeat; mask: radial-gradient(circle var(--n) at 100% 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) top / 100% 51% no-repeat, radial-gradient(circle var(--n) at 100% 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) bottom / 100% 51% no-repeat; }
+.pass-stub { --n: 12px; -webkit-mask: radial-gradient(circle var(--n) at 0 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) top / 100% 51% no-repeat, radial-gradient(circle var(--n) at 0 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) bottom / 100% 51% no-repeat; mask: radial-gradient(circle var(--n) at 0 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) top / 100% 51% no-repeat, radial-gradient(circle var(--n) at 0 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) bottom / 100% 51% no-repeat; }
 @media (max-width: 760px) {
   .pass { --stub: 0px; grid-template-columns: 1fr; }
   .pass-body { padding: 16px 18px 18px 14px; }
@@ -398,7 +398,8 @@ p { margin: 0; }
   .pass-stub-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 18px; }
   .pass-stub-body b { font-size: 1.1rem; }
   .pass-stub .more { align-self: center; margin-top: 0; }
-  .pass::before, .pass::after { display: none; }
+  .pass-main { -webkit-mask: radial-gradient(circle var(--n) at 0 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) right / 51% 100% no-repeat; mask: radial-gradient(circle var(--n) at 0 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 100%, transparent calc(var(--n) - 0.5px), #000 var(--n)) right / 51% 100% no-repeat; }
+  .pass-stub { -webkit-mask: radial-gradient(circle var(--n) at 0 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) right / 51% 100% no-repeat; mask: radial-gradient(circle var(--n) at 0 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 0, transparent calc(var(--n) - 0.5px), #000 var(--n)) right / 51% 100% no-repeat; }
 }
 .checklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 44px); }
 .checklist li { padding: 0.9rem 0 0.9rem 1.6em; border-bottom: 1px solid var(--rule); position: relative; }
