@@ -62,7 +62,22 @@
     go(0);
   }
 
-  // Mobile menu
+  // Classes page: every subject box takes the height of the tallest one
+  var subjectList = document.querySelector(".subject-groups");
+  if (subjectList) {
+    var evenUp = function () {
+      subjectList.style.removeProperty("--subject-h");
+      var tallest = 0;
+      subjectList.querySelectorAll(".subject-card").forEach(function (c) {
+        tallest = Math.max(tallest, c.getBoundingClientRect().height);
+      });
+      if (tallest) subjectList.style.setProperty("--subject-h", Math.ceil(tallest) + "px");
+    };
+    evenUp();
+    window.addEventListener("resize", evenUp);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(evenUp);
+  }
+
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
