@@ -413,7 +413,7 @@ def subject_cards(root=""):
     for gid, num, gname in GROUPS:
         gno = num.replace("Group ", "")
         cards = "".join(f"""
-        <a class="card-link subject-card pass" href="{root}classes/{x['slug']}.html">
+        <a class="card-link subject-card pass pass--{gid}" href="{root}classes/{x['slug']}.html">
           <span class="pass-main">
             <span class="pass-band"><img src="{root}assets/emblem.png" alt="" width="196" height="240"><span class="pass-brand">Ink &amp; Quill</span><span class="pass-kind">Boarding pass</span></span>
             <span class="pass-body">
