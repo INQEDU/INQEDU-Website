@@ -413,7 +413,7 @@ def subject_cards(root=""):
     for gid, num, gname in GROUPS:
         gno = num.replace("Group ", "")
         cards = "".join(f"""
-        <a class="card-link subject-card pass pass--{gid}" href="{root}classes/{x['slug']}.html">
+        <div class="subject-card pass pass--{gid}">
           <span class="pass-main">
             <span class="pass-band"><img src="{root}assets/emblem.png" alt="" width="196" height="240"><span class="pass-brand">Ink &amp; Quill</span><span class="pass-kind">Boarding pass</span></span>
             <span class="pass-body">
@@ -432,15 +432,15 @@ def subject_cards(root=""):
               </span>
             </span>
           </span>
-          <span class="pass-stub">
+          <a class="pass-stub" href="{root}classes/{x['slug']}.html" aria-label="View {x['name']}">
             <span class="pass-band"><span class="pass-kind">IB Diploma</span></span>
             <span class="pass-stub-body">
               <span><span class="pass-label">Group</span><b>{gno}</b></span>
               <span><span class="pass-label">Level</span><b>SL / HL</b></span>
               <span class="more">View subject</span>
             </span>
-          </span>
-        </a>""" for x in group_subjects(gid))
+          </a>
+        </div>""" for x in group_subjects(gid))
         out.append(f"""<div class="group">
       <p class="group-label"><span>{num}</span>{gname}</p>
       <div class="grid-3">{cards}

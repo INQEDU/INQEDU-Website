@@ -62,6 +62,25 @@
     go(0);
   }
 
+  // Boarding passes: only the stub is a link; clicking it tears the stub off,
+  // then opens the subject page
+  var stubs = document.querySelectorAll(".pass-stub");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  stubs.forEach(function (stub) {
+    stub.addEventListener("click", function (e) {
+      // new tab, new window or reduced motion: go straight there
+      if (calm || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      var href = stub.getAttribute("href");
+      stub.classList.add("is-torn");
+      setTimeout(function () { window.location.href = href; }, 700);
+    });
+  });
+  // coming back with the browser's back button: put the stubs back
+  window.addEventListener("pageshow", function () {
+    stubs.forEach(function (s) { s.classList.remove("is-torn"); });
+  });
+
   // Classes page: every subject box takes the height of the tallest one
   var subjectList = document.querySelector(".subject-groups");
   if (subjectList) {
