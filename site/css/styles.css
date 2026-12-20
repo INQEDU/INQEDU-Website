@@ -286,7 +286,7 @@ p { margin: 0; }
 .dot-grid circle.on, .dot-grid circle.half { stroke: var(--ink); fill: var(--ink); transition: fill 0.3s ease, stroke 0.3s ease; transition-delay: calc(var(--i) * 0.18s + 0.2s); }
 .dot-grid circle.half { fill: url(#half-fill); }
 .js .story:not(.is-seen) .dot-grid circle.on, .js .story:not(.is-seen) .dot-grid circle.half { fill: transparent; stroke: var(--sand); }
-@media (prefers-reduced-motion: reduce) { .pass-stub.is-torn { animation: none; } .dot-grid circle.on, .dot-grid circle.half { transition: none; } .story-slide { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pass-stub, .pass-stub:hover { transition: none; transform: none; } .dot-grid circle.on, .dot-grid circle.half { transition: none; } .story-slide { transition: none; } }
 .pedagogy { margin-top: clamp(48px, 6vw, 80px); background: var(--ink); color: var(--linen); padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; gap: 1.2rem; }
 .pedagogy .label { color: var(--sand); }
 .pedagogy-line { font-family: var(--display); font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.2; color: var(--paper); text-wrap: balance; }
@@ -358,18 +358,12 @@ p { margin: 0; }
 /* the main section and the stub are two separate pieces of card, so the stub can tear away */
 .pass-main, .pass-stub { display: flex; flex-direction: column; min-width: 0; background: #FBF9F4; border: 1px solid var(--rule); overflow: hidden; box-shadow: 0 3px 10px rgba(54, 48, 42, 0.07); }
 .pass-main { border-right: 0; border-radius: 10px 0 0 10px; }
-.pass-stub { border-left: 2px dashed var(--sand); border-radius: 0 10px 10px 0; color: var(--ink); text-decoration: none; cursor: pointer; transform-origin: 0 0; transition: background-color 0.2s, transform 0.2s; }
-.pass-stub:hover { background: #F3EEE4; }
-.pass-stub:hover .more { border-bottom-color: var(--ink); }
+.pass-stub { position: relative; z-index: 1; border-left: 2px dashed var(--sand); border-radius: 0 10px 10px 0; color: var(--ink); text-decoration: none; cursor: pointer; transform-origin: 0 100%; transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.4, 1.2), background-color 0.25s, box-shadow 0.3s; }
+.pass-stub .more { border-bottom: 0; padding-bottom: 0; text-decoration: none; }
+/* hover: the stub starts to tear away from the perforation (hinged at the bottom),
+   and the whole stub lights up */
+.pass-stub:hover { transform: translate(5px, -2px) rotate(3deg); background: #F1E7D6; border-color: var(--sand); box-shadow: 0 10px 22px rgba(54, 48, 42, 0.18); }
 .pass-stub:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-/* the tear: the stub rips off along the perforation, tilts and drops away */
-.pass-stub.is-torn { animation: tear-off 0.75s cubic-bezier(0.45, 0, 0.6, 1) forwards; pointer-events: none; }
-@keyframes tear-off {
-  0% { transform: none; }
-  18% { transform: translate(6px, -3px) rotate(-2deg); }
-  35% { transform: translate(14px, 2px) rotate(4deg); opacity: 1; }
-  100% { transform: translate(70px, 160px) rotate(24deg); opacity: 0; }
-}
 /* header band in a deep Singapore Airlines-style navy (#00205B; no official value is published) */
 .pass-band { height: var(--band); flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #00205B; color: #FFFFFF; }
 /* Group 1 passes in a deep first-class red (Singapore Airlines uses red for First; no official value is published) */
@@ -398,7 +392,8 @@ p { margin: 0; }
   .pass-body { padding: 16px 18px 18px 14px; }
   .pass-barcode { flex-basis: 18px; }
   .pass-main { border-right: 1px solid var(--rule); border-bottom: 0; border-radius: 10px 10px 0 0; }
-  .pass-stub { border-left: 1px solid var(--rule); border-top: 2px dashed var(--sand); border-radius: 0 0 10px 10px; }
+  .pass-stub { border-left: 1px solid var(--rule); border-top: 2px dashed var(--sand); border-radius: 0 0 10px 10px; transform-origin: 0 0; }
+  .pass-stub:hover { transform: translate(2px, 4px) rotate(-1.5deg); }
   .pass-stub .pass-band { display: none; }
   .pass-stub-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 18px; }
   .pass-stub-body b { font-size: 1.1rem; }
