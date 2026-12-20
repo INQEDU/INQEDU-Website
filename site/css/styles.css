@@ -530,4 +530,4 @@ textarea { min-height: 150px; resize: vertical; }
 
 /* Classes page: library photograph behind the heading at 50% opacity */
 .page-head--photo { position: relative; isolation: isolate; overflow: hidden; }
-.page-head--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/photos/classes-library.jpg") center 45% / cover no-repeat; opacity: 0.5; }
+.page-head--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/photos/classes-library.jpg") center 50% / cover no-repeat; opacity: 0.5; }
