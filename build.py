@@ -412,6 +412,8 @@ def subject_cards(root=""):
     out = []
     for gid, num, gname in GROUPS:
         gno = num.replace("Group ", "")
+        # each subject gets a lettered code within its group: 1A, 1B, 3A ...
+        code = {x["slug"]: f"{gno}{chr(65 + i)}" for i, x in enumerate(group_subjects(gid))}
         cards = "".join(f"""
         <div class="subject-card pass pass--{gid}">
           <span class="pass-main">
@@ -422,7 +424,7 @@ def subject_cards(root=""):
                 <span class="pass-label">Subject</span>
                 <h3>{x['name']}</h3>
                 <span class="pass-fields">
-                  <span><span class="pass-label">Group</span><b>{gno}</b></span>
+                  <span><span class="pass-label">Group</span><b>{code[x["slug"]]}</b></span>
                   <span><span class="pass-label">Level</span><b>SL / HL</b></span>
                   <span><span class="pass-label">Class</span><b>Weekly</b></span>
                   <span><span class="pass-label">Duration</span><b>2 hrs</b></span>
@@ -435,7 +437,7 @@ def subject_cards(root=""):
           <a class="pass-stub" href="{root}classes/{x['slug']}.html" aria-label="View {x['name']}">
             <span class="pass-band"><span class="pass-kind">IB Diploma</span></span>
             <span class="pass-stub-body">
-              <span><span class="pass-label">Group</span><b>{gno}</b></span>
+              <span><span class="pass-label">Group</span><b>{code[x["slug"]]}</b></span>
               <span><span class="pass-label">Level</span><b>SL / HL</b></span>
               <span class="more">View subject</span>
             </span>
