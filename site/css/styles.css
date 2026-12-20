@@ -362,8 +362,6 @@ p { margin: 0; }
 .pass-band { height: var(--band); flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #00205B; color: #FFFFFF; }
 /* Group 1 passes in a deep first-class red (Singapore Airlines uses red for First; no official value is published) */
 .pass--group-1 .pass-band { background: #8B1E2F; }
-/* Group 5 passes in an economy-class green (Singapore Airlines uses green for Economy; no official value is published) */
-.pass--group-5 .pass-band { background: #1E6B52; }
 .pass-band img { height: 28px; width: auto; }
 .pass-brand { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.02em; }
 .pass-kind { margin-left: auto; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
