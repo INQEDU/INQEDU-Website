@@ -743,8 +743,7 @@ page("index.html", "Ink &amp; Quill | IB Tuition Specialists in Singapore",
 classes = f"""<section class="page-head">
   <div class="wrap">
     <p class="label">Classes</p>
-    <h1>IB Diploma subjects, <em>Standard and Higher Level</em></h1>
-    <p class="lede">We teach eight IB Diploma subjects across three subject groups. Classes are interactive: you discuss, practise, and get feedback you can act on. Choose a subject to see what we cover, how it is assessed and when classes run.</p>
+    <h1>IB Diploma subjects</h1>
   </div>
 </section>
 
