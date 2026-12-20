@@ -416,7 +416,7 @@ def subject_cards(root=""):
           {pills()}
           <h3>{x['name']}</h3>
           <p>{x['short']}</p>
-          <span class="more">View subject</span>
+          <span class="stub"><span class="stub-group">{num}</span><span class="barcode" aria-hidden="true"></span><span class="more">View subject</span></span>
         </a>""" for x in group_subjects(gid))
         out.append(f"""<div class="group">
       <p class="group-label"><span>{num}</span>{gname}</p>

@@ -348,17 +348,28 @@ p { margin: 0; }
 @media (max-width: 900px) { .groups { grid-template-columns: 1fr; } }
 .subject-card h3 { font-size: 1.2rem; }
 .subject-card .more { margin-top: auto; align-self: flex-start; }
-/* Classes page: each subject is a wide horizontal strip, stacked one above the other */
-.subject-groups .grid-3 { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 14px); }
-.subject-groups .subject-card { min-height: var(--subject-h, 0px); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr) auto; grid-template-areas: "levels desc more" "title desc more"; column-gap: clamp(24px, 4vw, 56px); row-gap: 0.6rem; align-items: center; padding: clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px); }
+/* Classes page: each subject is a boarding pass, stacked one above the other.
+   Main section (levels, name | description) and a tear-off stub on the right,
+   separated by a dashed perforation with notches cut into the top and bottom. */
+.subject-groups .grid-3 { display: flex; flex-direction: column; gap: clamp(12px, 1.4vw, 18px); }
+.subject-groups .subject-card { --stub: 200px; position: relative; min-height: var(--subject-h, 0px); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr) var(--stub); grid-template-areas: "levels desc stub" "title desc stub"; column-gap: clamp(24px, 4vw, 56px); row-gap: 0.6rem; align-items: center; padding: clamp(20px, 2.4vw, 30px) 0 clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px); border-radius: 6px; box-shadow: 0 2px 8px rgba(54, 48, 42, 0.06); }
 .subject-groups .subject-card .levels { grid-area: levels; align-self: end; }
 .subject-groups .subject-card h3 { grid-area: title; align-self: start; margin: 0; font-size: 1.3rem; }
 .subject-groups .subject-card > p { grid-area: desc; margin: 0; align-self: stretch; display: flex; align-items: center; padding-left: clamp(24px, 4vw, 56px); border-left: 1px solid var(--sand); }
-.subject-groups .subject-card .more { grid-area: more; margin: 0; align-self: center; white-space: nowrap; }
+.subject-groups .stub { grid-area: stub; align-self: stretch; margin: calc(-1 * clamp(20px, 2.4vw, 30px)) 0; padding: 18px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-left: 2px dashed var(--sand); background: rgba(236, 228, 218, 0.45); border-radius: 0 6px 6px 0; }
+.stub-group { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--umber); }
+.barcode { width: 112px; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 16px); opacity: 0.8; }
+.subject-groups .subject-card .more { margin: 0; align-self: center; white-space: nowrap; }
+/* the two notches where the stub would tear off: half-circles in the page colour */
+.subject-groups .subject-card::before, .subject-groups .subject-card::after { content: ""; position: absolute; left: calc(100% - var(--stub) - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--linen); border: 1px solid var(--rule); z-index: 1; }
+.subject-groups .subject-card::before { top: -12px; border-top-color: transparent; border-left-color: transparent; transform: rotate(45deg); }
+.subject-groups .subject-card::after { bottom: -12px; border-bottom-color: transparent; border-right-color: transparent; transform: rotate(45deg); }
 @media (max-width: 760px) {
-  .subject-groups .subject-card { grid-template-columns: 1fr; grid-template-areas: "levels" "title" "desc" "more"; row-gap: 0.8rem; }
+  .subject-groups .subject-card { --stub: 0px; grid-template-columns: 1fr; grid-template-areas: "levels" "title" "desc" "stub"; row-gap: 0.8rem; padding: 22px 22px 0; }
   .subject-groups .subject-card > p { padding-left: 0; border-left: 0; padding-top: 0.8rem; border-top: 1px solid var(--sand); }
-  .subject-groups .subject-card .more { justify-self: start; }
+  .subject-groups .stub { margin: 0.4rem -22px 0; flex-direction: row; justify-content: space-between; border-left: 0; border-top: 2px dashed var(--sand); border-radius: 0 0 6px 6px; padding: 14px 22px; }
+  .subject-groups .stub .barcode { display: none; }
+  .subject-groups .subject-card::before, .subject-groups .subject-card::after { display: none; }
 }
 .checklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 44px); }
 .checklist li { padding: 0.9rem 0 0.9rem 1.6em; border-bottom: 1px solid var(--rule); position: relative; }
