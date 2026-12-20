@@ -528,6 +528,6 @@ textarea { min-height: 150px; resize: vertical; }
   .class-feature p { font-size: 0.72rem; }
 }
 
-/* Classes page: library photograph behind the heading at 50% opacity */
+/* Classes page: library photograph behind the heading at 35% opacity */
 .page-head--photo { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(24px, 3.5vw, 46px); }
-.page-head--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/photos/classes-library.jpg") center 50% / cover no-repeat; opacity: 0.5; }
+.page-head--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/photos/classes-library.jpg") center 50% / cover no-repeat; opacity: 0.35; }
