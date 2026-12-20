@@ -411,12 +411,35 @@ def home_subjects():
 def subject_cards(root=""):
     out = []
     for gid, num, gname in GROUPS:
+        gno = num.replace("Group ", "")
         cards = "".join(f"""
-        <a class="card card-link subject-card" href="{root}classes/{x['slug']}.html">
-          {pills()}
-          <h3>{x['name']}</h3>
-          <p>{x['short']}</p>
-          <span class="stub"><span class="stub-group">{num}</span><span class="barcode" aria-hidden="true"></span><span class="more">View subject</span></span>
+        <a class="card-link subject-card pass" href="{root}classes/{x['slug']}.html">
+          <span class="pass-main">
+            <span class="pass-band"><img src="{root}assets/emblem.png" alt="" width="196" height="240"><span class="pass-brand">Ink &amp; Quill</span><span class="pass-kind">Boarding pass</span></span>
+            <span class="pass-body">
+              <span class="pass-barcode" aria-hidden="true"></span>
+              <span class="pass-content">
+                <span class="pass-label">Subject</span>
+                <h3>{x['name']}</h3>
+                <span class="pass-fields">
+                  <span><span class="pass-label">Group</span><b>{gno}</b></span>
+                  <span><span class="pass-label">Level</span><b>SL / HL</b></span>
+                  <span><span class="pass-label">Class</span><b>Weekly</b></span>
+                  <span><span class="pass-label">Duration</span><b>2 hrs</b></span>
+                  <span><span class="pass-label">Format</span><b>Small group</b></span>
+                </span>
+                <span class="pass-desc">{x['short']}</span>
+              </span>
+            </span>
+          </span>
+          <span class="pass-stub">
+            <span class="pass-band"><span class="pass-kind">IB Diploma</span></span>
+            <span class="pass-stub-body">
+              <span><span class="pass-label">Group</span><b>{gno}</b></span>
+              <span><span class="pass-label">Level</span><b>SL / HL</b></span>
+              <span class="more">View subject</span>
+            </span>
+          </span>
         </a>""" for x in group_subjects(gid))
         out.append(f"""<div class="group">
       <p class="group-label"><span>{num}</span>{gname}</p>

@@ -348,28 +348,47 @@ p { margin: 0; }
 @media (max-width: 900px) { .groups { grid-template-columns: 1fr; } }
 .subject-card h3 { font-size: 1.2rem; }
 .subject-card .more { margin-top: auto; align-self: flex-start; }
-/* Classes page: each subject is a boarding pass, stacked one above the other.
-   Main section (levels, name | description) and a tear-off stub on the right,
-   separated by a dashed perforation with notches cut into the top and bottom. */
-.subject-groups .grid-3 { display: flex; flex-direction: column; gap: clamp(12px, 1.4vw, 18px); }
-.subject-groups .subject-card { --stub: 200px; position: relative; min-height: var(--subject-h, 0px); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr) var(--stub); grid-template-areas: "levels desc stub" "title desc stub"; column-gap: clamp(24px, 4vw, 56px); row-gap: 0.6rem; align-items: center; padding: clamp(20px, 2.4vw, 30px) 0 clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px); border-radius: 6px; box-shadow: 0 2px 8px rgba(54, 48, 42, 0.06); }
-.subject-groups .subject-card .levels { grid-area: levels; align-self: end; }
-.subject-groups .subject-card h3 { grid-area: title; align-self: start; margin: 0; font-size: 1.3rem; }
-.subject-groups .subject-card > p { grid-area: desc; margin: 0; align-self: stretch; display: flex; align-items: center; padding-left: clamp(24px, 4vw, 56px); border-left: 1px solid var(--sand); }
-.subject-groups .stub { grid-area: stub; align-self: stretch; margin: calc(-1 * clamp(20px, 2.4vw, 30px)) 0; padding: 18px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-left: 2px dashed var(--sand); background: rgba(236, 228, 218, 0.45); border-radius: 0 6px 6px 0; }
-.stub-group { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--umber); }
-.barcode { width: 112px; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 16px); opacity: 0.8; }
-.subject-groups .subject-card .more { margin: 0; align-self: center; white-space: nowrap; }
-/* the two notches where the stub would tear off: half-circles in the page colour */
-.subject-groups .subject-card::before, .subject-groups .subject-card::after { content: ""; position: absolute; left: calc(100% - var(--stub) - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--linen); border: 1px solid var(--rule); z-index: 1; }
-.subject-groups .subject-card::before { top: -12px; border-top-color: transparent; border-left-color: transparent; transform: rotate(45deg); }
-.subject-groups .subject-card::after { bottom: -12px; border-bottom-color: transparent; border-right-color: transparent; transform: rotate(45deg); }
+/* Classes page: each subject is an airline-style boarding pass in the site's own
+   colours. Main section (header band, barcode, labelled fields, description) and a
+   tear-off stub, separated by a dashed perforation with notches top and bottom. */
+.subject-groups .grid-3 { display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 20px); }
+.pass { --stub: 230px; --band: 40px; --mono: "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); min-height: var(--subject-h, 0px);
+  background: #FBF9F4; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; color: var(--ink); text-decoration: none;
+  box-shadow: 0 3px 12px rgba(54, 48, 42, 0.08); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.pass:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(54, 48, 42, 0.14); }
+.pass-main, .pass-stub { display: flex; flex-direction: column; min-width: 0; }
+.pass-band { height: var(--band); flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: var(--ink); color: var(--paper); }
+.pass-band img { height: 28px; width: auto; }
+.pass-brand { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.02em; }
+.pass-kind { margin-left: auto; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sand); }
+.pass-stub .pass-kind { margin-left: 0; }
+.pass-body { flex: 1; display: flex; gap: clamp(18px, 2.4vw, 30px); padding: 18px 26px 20px 18px; }
+.pass-barcode { flex: 0 0 26px; background: repeating-linear-gradient(180deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); opacity: 0.75; border-radius: 1px; }
+.pass-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pass-label { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--umber); opacity: 0.85; }
+.pass h3 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.2; text-decoration: none; }
+.pass-fields { display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 2.6vw, 34px); padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.pass-fields b, .pass-stub-body b { display: block; font-family: var(--mono); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+.pass-desc { margin-top: 10px; font-size: 0.92rem; line-height: 1.6; color: var(--umber); }
+.pass-stub { border-left: 2px dashed var(--sand); }
+.pass-stub-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 22px; }
+.pass-stub-body b { font-size: 1.5rem; }
+.pass-stub .more { align-self: flex-start; margin-top: 4px; }
+/* notches where the stub would tear off: half-circles in the page colour */
+.pass::before, .pass::after { content: ""; position: absolute; left: calc(100% - var(--stub) - 12px); width: 24px; height: 24px; border-radius: 50%; background: var(--linen); border: 1px solid var(--rule); z-index: 2; }
+.pass::before { top: -13px; }
+.pass::after { bottom: -13px; }
 @media (max-width: 760px) {
-  .subject-groups .subject-card { --stub: 0px; grid-template-columns: 1fr; grid-template-areas: "levels" "title" "desc" "stub"; row-gap: 0.8rem; padding: 22px 22px 0; }
-  .subject-groups .subject-card > p { padding-left: 0; border-left: 0; padding-top: 0.8rem; border-top: 1px solid var(--sand); }
-  .subject-groups .stub { margin: 0.4rem -22px 0; flex-direction: row; justify-content: space-between; border-left: 0; border-top: 2px dashed var(--sand); border-radius: 0 0 6px 6px; padding: 14px 22px; }
-  .subject-groups .stub .barcode { display: none; }
-  .subject-groups .subject-card::before, .subject-groups .subject-card::after { display: none; }
+  .pass { --stub: 0px; grid-template-columns: 1fr; }
+  .pass-body { padding: 16px 18px 18px 14px; }
+  .pass-barcode { flex-basis: 18px; }
+  .pass-stub { border-left: 0; border-top: 2px dashed var(--sand); }
+  .pass-stub .pass-band { display: none; }
+  .pass-stub-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 18px; }
+  .pass-stub-body b { font-size: 1.1rem; }
+  .pass-stub .more { align-self: center; margin-top: 0; }
+  .pass::before, .pass::after { display: none; }
 }
 .checklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 44px); }
 .checklist li { padding: 0.9rem 0 0.9rem 1.6em; border-bottom: 1px solid var(--rule); position: relative; }
