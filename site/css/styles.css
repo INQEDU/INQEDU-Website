@@ -352,7 +352,7 @@ p { margin: 0; }
    colours. Main section (header band, barcode, labelled fields, description) and a
    tear-off stub, separated by a dashed perforation with notches top and bottom. */
 .subject-groups .grid-3 { display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 24px); max-width: 860px; }
-.pass { --stub: 210px; --band: 46px; --mono: "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+.pass { --stub: 210px; --band: 64px; --mono: "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); min-height: var(--subject-h, 0px); color: var(--ink);
   filter: drop-shadow(0 3px 7px rgba(54, 48, 42, 0.1)); }
 /* the main section and the stub are two separate pieces of card, so the stub can tear away */
@@ -368,9 +368,9 @@ p { margin: 0; }
 .pass-band { height: var(--band); flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #00205B; color: #FFFFFF; }
 /* Group 1 passes in a deep first-class red (Singapore Airlines uses red for First; no official value is published) */
 .pass--group-1 .pass-band { background: #8B1E2F; }
-.pass-band img { height: 28px; width: auto; }
-.pass-brand { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.02em; }
-.pass-kind { margin-left: auto; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
+.pass-band img { height: 38px; width: auto; }
+.pass-brand { font-family: var(--display); font-size: 1.25rem; letter-spacing: 0.02em; }
+.pass-kind { margin-left: auto; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
 .pass-stub .pass-kind { margin-left: 0; }
 .pass-body { flex: 1; display: flex; gap: clamp(18px, 2.4vw, 30px); padding: 30px 28px 32px 20px; }
 .pass-barcode { flex: 0 0 26px; background: repeating-linear-gradient(180deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); opacity: 0.75; border-radius: 1px; }
