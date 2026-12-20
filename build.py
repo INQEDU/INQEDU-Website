@@ -744,6 +744,46 @@ classes = f"""<section class="page-head">
   <div class="wrap">
     <p class="label">Classes</p>
     <h1>IB Diploma subjects</h1>
+    <ul class="class-features">
+      <li class="class-feature">
+        <div class="class-feature-art"><svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="62" r="40" fill="#F6F3EC" stroke="#574C3F" stroke-width="1.6"/>
+            <circle cx="60" cy="62" r="34" fill="none" stroke="#B9A590" stroke-width="0.8"/>
+            <path d="M60 62 L60 28 A34 34 0 0 1 89.4 45 Z" fill="#B9A590" fill-opacity="0.55"/>
+            <g stroke="#574C3F" stroke-width="1.4" stroke-linecap="round"><path d="M60 24v5M98 62h-5M60 100v-5M22 62h5M79 29.1l-2.5 4.3M92.9 43l-4.3 2.5M92.9 81l-4.3-2.5M79 94.9l-2.5-4.3M41 94.9l2.5-4.3M27.1 81l4.3-2.5M27.1 43l4.3 2.5M41 29.1l2.5 4.3"/></g>
+            <g stroke="#36302A" stroke-linecap="round"><path d="M60 62 L84 48" stroke-width="2.4"/><path d="M60 62 L60 34" stroke-width="1.6"/></g>
+            <circle cx="60" cy="62" r="3" fill="#36302A"/>
+            <path d="M52 16h16M60 16v6" stroke="#574C3F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M88 26l5-5M32 26l-5-5" stroke="#574C3F" stroke-width="2" stroke-linecap="round"/>
+          </svg></div>
+        <p>Weekly 2-Hour Classes</p>
+      </li>
+      <li class="class-feature">
+        <div class="class-feature-art"><svg viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="#ECE4DA" stroke="#574C3F" stroke-width="1.4">
+              <circle cx="60" cy="18" r="9"/><circle cx="99" cy="44" r="9"/><circle cx="88" cy="91" r="9"/><circle cx="32" cy="91" r="9"/><circle cx="21" cy="44" r="9"/>
+            </g>
+            <circle cx="60" cy="60" r="30" fill="#F6F3EC" stroke="#574C3F" stroke-width="1.6"/>
+            <circle cx="60" cy="60" r="25" fill="none" stroke="#B9A590" stroke-width="0.8"/>
+            <g fill="#F6F3EC" stroke="#574C3F" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M60 56 C54 52 47 52 42 54 V68 C47 66 54 66 60 70 Z"/><path d="M60 56 C66 52 73 52 78 54 V68 C73 66 66 66 60 70 Z"/>
+            </g>
+            <path d="M46 58.5c4-1.2 7-1 10 .8M46 62.5c4-1.2 7-1 10 .8M64 59.3c3-1.8 6-2 10-.8M64 63.3c3-1.8 6-2 10-.8" fill="none" stroke="#B9A590" stroke-width="0.9" stroke-linecap="round"/>
+          </svg></div>
+        <p>Small Group Classes</p>
+      </li>
+      <li class="class-feature">
+        <div class="class-feature-art"><svg viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M18 34 h52 a8 8 0 0 1 8 8 v24 a8 8 0 0 1 -8 8 h-30 l-12 11 v-11 h-10 a8 8 0 0 1 -8 -8 v-24 a8 8 0 0 1 8 -8 z" fill="#F6F3EC" stroke="#574C3F" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M24 48h40M24 57h28" stroke="#B9A590" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M58 56 h44 a8 8 0 0 1 8 8 v20 a8 8 0 0 1 -8 8 h-6 v10 l-11 -10 h-27 a8 8 0 0 1 -8 -8 v-20 a8 8 0 0 1 8 -8 z" fill="#B9A590" stroke="#574C3F" stroke-width="1.6" stroke-linejoin="round"/>
+            <g fill="#36302A"><circle cx="70" cy="74" r="2.6"/><circle cx="80" cy="74" r="2.6"/><circle cx="90" cy="74" r="2.6"/></g>
+            <g stroke="#574C3F" stroke-width="1.6" stroke-linecap="round"><path d="M96 16v10M91 21h10M104 30l4 4M88 30l-4 4"/></g>
+            <circle cx="96" cy="38" r="1.6" fill="#B9A590"/>
+          </svg></div>
+        <p>Interactive &amp; Engaging</p>
+      </li>
+    </ul>
   </div>
 </section>
 
