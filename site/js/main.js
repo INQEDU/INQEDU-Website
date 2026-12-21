@@ -62,12 +62,16 @@
     go(0);
   }
 
-  // Flight-information board on subject pages: a live Singapore-time clock
+  // Flight-information board on subject pages: live Singapore date and time
   var clocks = document.querySelectorAll("[data-fids-clock]");
-  if (clocks.length) {
+  var dates = document.querySelectorAll("[data-fids-date]");
+  if (clocks.length || dates.length) {
     var tick = function () {
-      var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit" });
+      var now = new Date();
+      var t = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit" });
+      var d = now.toLocaleDateString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", year: "numeric" });
       clocks.forEach(function (c) { c.textContent = t; });
+      dates.forEach(function (c) { c.textContent = d; });
     };
     tick();
     setInterval(tick, 15000);

@@ -482,41 +482,47 @@ def status_tone(status):
     return "info"
 
 
-def slots_html(x):
+def slots_html(x, root="../"):
     if not x["slots"]:
         return """<div class="slots-empty">
           <p><strong>Class times for this subject will be posted here soon.</strong></p>
           <p>Message us on WhatsApp and we will tell you the current timetable and whether places are available.</p>
         </div>"""
     code = subject_code(x)
+    gname = next(g[1] for g in GROUPS if g[0] == x["group"])
     rows = ""
     for n, sl in enumerate(x["slots"], 1):
-        when = f"{sl.get('start', '')}&ndash;{sl['end']}" if sl.get("end") else sl.get("start", sl.get("time", ""))
+        start = sl.get("start", "").replace(":", "")
+        end = sl.get("end", "").replace(":", "")
         klass = " &middot; ".join(v for v in (sl.get("level", ""), sl.get("year", "")) if v)
+        day = sl.get("day", "")[:3]
         rows += f"""
               <tr>
-                <td class="fids-day">{sl.get('day', '')}</td>
-                <td class="fids-time">{when}</td>
-                <td class="fids-class">{klass}</td>
-                <td class="fids-code">{code}-{n:02d}</td>
+                <td class="fids-time"><span class="sr-only">{sl.get('day', '')}, </span>{start}<span class="sr-only"> to {end}</span></td>
+                <td class="fids-class"><img src="{root}assets/emblem.png" alt="" width="196" height="240">{klass}</td>
                 <td class="fids-tutor">{sl.get('tutor', '')}</td>
+                <td class="fids-code">{code}-{n:02d}</td>
+                <td class="fids-day" aria-hidden="true">{day}</td>
                 <td class="fids-status"><span class="fids-tag fids-tag--{status_tone(sl.get('status', ''))}">{sl.get('status', '')}</span></td>
               </tr>"""
+    # a few empty board rows, as on a real departures screen
+    blanks = "".join('\n              <tr class="fids-blank" aria-hidden="true"><td></td><td></td><td></td><td></td><td class="fids-day"></td><td></td></tr>'
+                     for _ in range(max(0, 4 - len(x["slots"]))))
     return f"""<div class="fids" role="region" aria-label="Class schedule for {x['name']}">
           <div class="fids-top">
-            <span class="fids-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></span>
+            <span class="fids-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M27 21.5v-2l-6.5-4.2V10.5a1.5 1.5 0 0 0-3 0v4.8L11 19.5v2l6.5-2v4.6l-1.8 1.3V27l3.3-.9 3.3.9v-1.6l-1.8-1.3v-4.6z" transform="rotate(-45 19 19) translate(0 1)"/><circle cx="30.5" cy="30.5" r="5.5" fill="#111"/><path d="M30.5 28v.2M30.5 29.6v3.4" stroke="#F5C400" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             <span class="fids-title">Class Information</span>
-            <span class="fids-local" lang="zh">课程资讯</span>
-            <span class="fids-clock" aria-hidden="true"><span data-fids-clock>&nbsp;</span> SGT</span>
+            <span class="fids-langs" aria-hidden="true"><span lang="zh">课程资讯</span><span lang="ms">Maklumat Kelas</span></span>
           </div>
           <div class="fids-panel">
-            <div class="fids-panel-head"><span>{code} &middot; {x['name']}</span><span>Weekly classes</span></div>
+            <div class="fids-panel-head"><span>{gname}</span><span class="fids-dep">Weekly Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zM22.1 9.5c-.2-.8-1-1.3-1.8-1.1L15 9.8 8.1 3.4 6.2 3.9l4.1 7.2-5 1.3-2-1.6-1.4.4 1.8 3.2.8 1.3 1.6-.4 5.3-1.4 4.4-1.2 5.3-1.4c.8-.2 1.3-1.1 1.1-1.9z"/></svg></span></div>
             <table class="fids-table">
-              <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Code</th><th scope="col">Tutor</th><th scope="col">Remarks</th></tr></thead>
-              <tbody>{rows}
+              <caption class="sr-only">{x['name']} weekly classes</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Tutor</th><th scope="col">Code</th><th scope="col"><span class="sr-only">Day</span></th><th scope="col">Remarks</th></tr></thead>
+              <tbody>{rows}{blanks}
               </tbody>
             </table>
-            <p class="fids-foot">All classes run weekly for 2 hours, in small groups &middot; Times in Singapore time</p>
+            <div class="fids-foot"><span data-fids-date>&nbsp;</span><span data-fids-clock>&nbsp;</span><span class="fids-welcome">Welcome to Ink &amp; Quill &middot; 2-hour weekly classes</span></div>
           </div>
         </div>"""
 

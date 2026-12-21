@@ -592,51 +592,50 @@ textarea { min-height: 150px; resize: vertical; }
 .page-head--photo { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(24px, 3.5vw, 46px); }
 .page-head--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/photos/classes-library.jpg") center 50% / cover no-repeat; opacity: 0.35; }
 
-/* Subject pages: class schedule shown as an airport flight information board */
-.fids { --amber: #FFC83D; --board: #121212; background: #0B0B0B; border-radius: 8px; padding: 10px; box-shadow: 0 10px 30px rgba(20, 16, 12, 0.25), inset 0 0 0 1px #2A2A2A; color: var(--amber); max-width: 880px; }
-.fids-top { display: flex; align-items: center; gap: 14px; padding: 10px 14px 14px; color: #F4D35E; }
-.fids-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; background: #F5C400; border-radius: 3px; }
-.fids-icon svg { width: 24px; height: 24px; fill: #111; transform: rotate(45deg); }
-.fids-title { font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: 0.02em; color: #F5C400; }
-.fids-local { color: #E9E2CF; font-size: 0.95rem; opacity: 0.85; }
-.fids-clock { margin-left: auto; font-family: "Courier Prime", "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 1.15rem; color: #F5C400; letter-spacing: 0.06em; }
-.fids-panel { background: var(--board); border: 1px solid #262626; border-radius: 4px; overflow: hidden; }
-.fids-panel-head { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; background: linear-gradient(#3C8A55, #2F7146); color: #FFFFFF; font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; }
-.fids-panel-head span:last-child { font-weight: 400; opacity: 0.9; }
-.fids-table { width: 100%; min-width: 0; border-collapse: collapse; font-family: "Courier Prime", "Courier New", ui-monospace, monospace; }
-.fids-table th { padding: 8px 14px; text-align: left; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #CFCFCF; background: #1C1C1C; border-bottom: 1px solid #2E2E2E; }
-.fids-table td { padding: 14px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.05em; color: var(--amber); text-transform: uppercase; border-bottom: 1px solid #222; white-space: nowrap; text-shadow: 0 0 6px rgba(255, 200, 61, 0.35); }
-.fids-table tbody tr:nth-child(even) td { background: #161616; }
-.fids-table td.fids-class { color: #FFFFFF; text-shadow: none; }
-.fids-tag { display: inline-block; padding: 5px 10px; border-radius: 2px; font-family: var(--body, inherit); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: #FFFFFF; text-shadow: none; }
-.fids-tag--open { background: #2E9E4F; }
-.fids-tag--few { background: #E07A12; }
-.fids-tag--full { background: #C62F2B; }
-.fids-tag--info { background: #2F5FA8; }
-.fids-foot { margin: 0; padding: 9px 14px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #9A9A9A; background: #161616; border-top: 1px solid #262626; }
-/* compact layout whenever the board itself is narrower than the six-column table needs */
-.fids { container-type: inline-size; }
-@container (max-width: 760px) {
-  .fids-local { display: none; }
-  .fids-top { gap: 10px; padding: 8px 8px 12px; }
-  .fids-icon { width: 32px; height: 32px; flex-basis: 32px; }
-  .fids-title { font-size: 1.05rem; white-space: nowrap; }
-  .fids-clock { font-size: 0.95rem; white-space: nowrap; }
-  .fids-panel-head { flex-direction: column; gap: 2px; }
-  .fids-table thead { display: none; }
+/* Subject pages: class schedule shown as an airport flight information display,
+   modelled on the Changi departures screens */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.fids { container-type: inline-size; max-width: 760px; background: #1B1C1E; border-radius: 6px; padding: 0 0 10px; box-shadow: 0 12px 30px rgba(20, 16, 12, 0.28), inset 0 0 0 1px #2D2E31; font-family: "Helvetica Neue", Arial, "Almarai", sans-serif; }
+.fids-top { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: linear-gradient(#2A2B2E, #1E1F21); border-radius: 6px 6px 0 0; border-bottom: 1px solid #111; }
+.fids-icon { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; background: #F5C400; border-radius: 4px; }
+.fids-icon svg { width: 36px; height: 36px; fill: #111; }
+.fids-title { font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 700; color: #F5C400; letter-spacing: 0.01em; white-space: nowrap; }
+.fids-langs { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: #FFFFFF; font-size: 0.82rem; line-height: 1.2; }
+.fids-panel { margin: 10px 10px 0; background: #050505; border: 1px solid #2A2A2A; }
+.fids-panel-head { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; background: linear-gradient(#4FA36A, #2E7B49); color: #FFFFFF; font-weight: 700; font-size: 1rem; }
+.fids-dep { display: inline-flex; align-items: center; gap: 8px; }
+.fids-dep svg { width: 20px; height: 20px; fill: #FFFFFF; }
+.fids-table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: auto; }
+.fids-table th { padding: 4px 10px; text-align: left; font-size: 0.7rem; font-weight: 400; color: #E8E8E8; background: #0D0D0D; border-bottom: 1px solid #2A2A2A; }
+.fids-table td { height: 38px; padding: 0 10px; font-size: 0.98rem; font-weight: 700; color: #FFFFFF; border-bottom: 1px solid #1E1E1E; white-space: nowrap; vertical-align: middle; }
+.fids-time { width: 1%; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.fids-class img { display: inline-block; height: 18px; width: auto; vertical-align: -3px; margin-right: 8px; background: #FFFFFF; border-radius: 2px; padding: 1px 3px; }
+.fids-code { width: 1%; font-variant-numeric: tabular-nums; }
+.fids-table td.fids-day, .fids-table th:nth-child(5) { width: 1%; padding: 0 8px; text-align: center; background: #F5C400; color: #111; font-size: 0.85rem; border-bottom-color: #D9AD00; }
+.fids-table th:nth-child(5) { background: #D9AD00; }
+.fids-status { width: 1%; padding: 0 !important; }
+.fids-tag { display: block; white-space: nowrap; min-width: 118px; height: 38px; line-height: 38px; padding: 0 10px; font-size: 0.88rem; font-weight: 700; color: #FFFFFF; text-align: center; }
+.fids-tag--open { background: #1F6FD1; }
+.fids-tag--few { background: #F07A14; }
+.fids-tag--full { background: #D6262B; }
+.fids-tag--info { background: #6B6F76; }
+.fids-blank td { background: #050505; }
+.fids-foot { display: flex; gap: 16px; align-items: center; padding: 6px 12px; background: #1A1A1A; color: #FFFFFF; font-size: 0.8rem; border-top: 1px solid #2A2A2A; }
+.fids-welcome { margin-left: auto; color: #DADADA; }
+@container (max-width: 620px) {
+  .fids-langs { display: none; }
+  .fids-top { padding: 10px 12px; gap: 10px; }
+  .fids-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .fids-icon svg { width: 28px; height: 28px; }
+  .fids-table thead, .fids-table tr.fids-blank { display: none; }
   .fids-table, .fids-table tbody { display: block; }
-  .fids-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "time status" "class code" "day tutor"; gap: 6px 12px; padding: 14px; border-bottom: 1px solid #222; align-items: center; }
-  .fids-table td { padding: 0; border: 0; font-size: 0.95rem; background: none !important; white-space: normal; min-width: 0; }
-  .fids-time { grid-area: time; }
-  .fids-day { grid-area: day; color: #CFCFCF !important; font-size: 0.8rem !important; text-shadow: none !important; }
-  .fids-class { grid-area: class; }
-  .fids-code { grid-area: code; text-align: right; }
-  .fids-tutor { grid-area: tutor; font-size: 0.85rem !important; text-align: right; }
-  .fids-status { grid-area: status; text-align: right; }
-  .fids-tag { white-space: nowrap; font-size: 0.72rem; padding: 4px 8px; }
-}
-@container (max-width: 330px) {
-  .fids-title { font-size: 0.95rem; }
-  .fids-clock { font-size: 0.85rem; letter-spacing: 0; }
-  .fids-top { gap: 8px; }
+  .fids-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr) max-content; grid-template-areas: "time class day" "code tutor status"; align-items: center; border-bottom: 1px solid #1E1E1E; }
+  .fids-table td { height: 34px; border: 0; padding: 0 10px; font-size: 0.9rem; min-width: 0; width: auto !important; }
+  .fids-time { grid-area: time; } .fids-class { grid-area: class; overflow: hidden; text-overflow: ellipsis; }
+  .fids-tutor { grid-area: tutor; color: #DADADA !important; font-size: 0.82rem !important; }
+  .fids-code { grid-area: code; color: #DADADA !important; font-size: 0.82rem !important; }
+  .fids-table td.fids-day { grid-area: day; height: 34px; line-height: 34px; justify-self: stretch; }
+  .fids-status { grid-area: status; }
+  .fids-tag { min-width: 0; height: 34px; line-height: 34px; font-size: 0.78rem; }
+  .fids-welcome { display: none; }
 }
