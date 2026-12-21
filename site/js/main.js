@@ -62,6 +62,17 @@
     go(0);
   }
 
+  // Flight-information board on subject pages: a live Singapore-time clock
+  var clocks = document.querySelectorAll("[data-fids-clock]");
+  if (clocks.length) {
+    var tick = function () {
+      var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit" });
+      clocks.forEach(function (c) { c.textContent = t; });
+    };
+    tick();
+    setInterval(tick, 15000);
+  }
+
   // Classes page: every subject box takes the height of the tallest one
   var subjectList = document.querySelector(".subject-groups");
   if (subjectList) {

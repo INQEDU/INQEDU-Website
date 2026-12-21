@@ -5,11 +5,12 @@ Each subject gets its own page at site/classes/<slug>.html.
 TO ADD CLASS SLOTS: find the subject below and add lines to its "slots" list, like this:
 
     "slots": [
-        {"level": "HL", "day": "Saturday", "time": "10:00 am to 12:00 pm", "format": "In person", "status": "Open"},
-        {"level": "SL", "day": "Wednesday", "time": "7:00 pm to 8:30 pm", "format": "Online", "status": "Full"},
+        {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "tutor": "Tr Lucas", "status": "Few seats left"},
     ],
 
-"status" can be anything short, such as Open, Full, or 2 places left.
+They appear on the subject page as an airport-style flight information board.
+"status" is shown as a coloured tag: anything with "open" is green, "few", "last" or
+"left" is amber, "full" is red. Use 24-hour times.
 Then run:  python3 build.py
 """
 
@@ -42,7 +43,9 @@ SUBJECTS = [
             ("HL Essay", "Essay of 1,200 to 1,500 words on one work or text", "Not taken", "20%"),
         ],
         "note": "Timings and weightings follow the current English A: Language and Literature subject guide.",
-        "slots": [],
+        "slots": [
+            {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "tutor": "Tr Lucas", "status": "Few seats left"},
+        ],
     },
     {
         "slug": "english-literature",

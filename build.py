@@ -464,21 +464,60 @@ def subject_cards(root=""):
     return "\n    ".join(out)
 
 
+def subject_code(x):
+    """The lettered code used on the boarding passes, e.g. 1A for Lang Lit."""
+    gno = next(g[1] for g in GROUPS if g[0] == x["group"]).replace("Group ", "")
+    order = [s["slug"] for s in group_subjects(x["group"])]
+    return f"{gno}{chr(65 + order.index(x['slug']))}"
+
+
+def status_tone(status):
+    t = status.lower()
+    if "full" in t:
+        return "full"
+    if "few" in t or "last" in t or "left" in t:
+        return "few"
+    if "open" in t or "available" in t:
+        return "open"
+    return "info"
+
+
 def slots_html(x):
     if not x["slots"]:
         return """<div class="slots-empty">
           <p><strong>Class times for this subject will be posted here soon.</strong></p>
           <p>Message us on WhatsApp and we will tell you the current timetable and whether places are available.</p>
         </div>"""
-    rows = "".join(
-        f"<tr><th scope=\"row\">{sl.get('level', '')}</th><td>{sl.get('day', '')}</td><td>{sl.get('time', '')}</td>"
-        f"<td>{sl.get('format', '')}</td><td><span class=\"status\">{sl.get('status', '')}</span></td></tr>"
-        for sl in x["slots"])
-    return f"""<div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Level</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Format</th><th scope="col">Places</th></tr></thead>
-            <tbody>{rows}</tbody>
-          </table>
+    code = subject_code(x)
+    rows = ""
+    for n, sl in enumerate(x["slots"], 1):
+        when = f"{sl.get('start', '')}&ndash;{sl['end']}" if sl.get("end") else sl.get("start", sl.get("time", ""))
+        klass = " &middot; ".join(v for v in (sl.get("level", ""), sl.get("year", "")) if v)
+        rows += f"""
+              <tr>
+                <td class="fids-day">{sl.get('day', '')}</td>
+                <td class="fids-time">{when}</td>
+                <td class="fids-class">{klass}</td>
+                <td class="fids-code">{code}-{n:02d}</td>
+                <td class="fids-tutor">{sl.get('tutor', '')}</td>
+                <td class="fids-status"><span class="fids-tag fids-tag--{status_tone(sl.get('status', ''))}">{sl.get('status', '')}</span></td>
+              </tr>"""
+    return f"""<div class="fids" role="region" aria-label="Class schedule for {x['name']}">
+          <div class="fids-top">
+            <span class="fids-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></span>
+            <span class="fids-title">Class Information</span>
+            <span class="fids-local" lang="zh">课程资讯</span>
+            <span class="fids-clock" aria-hidden="true"><span data-fids-clock>&nbsp;</span> SGT</span>
+          </div>
+          <div class="fids-panel">
+            <div class="fids-panel-head"><span>{code} &middot; {x['name']}</span><span>Weekly classes</span></div>
+            <table class="fids-table">
+              <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Code</th><th scope="col">Tutor</th><th scope="col">Remarks</th></tr></thead>
+              <tbody>{rows}
+              </tbody>
+            </table>
+            <p class="fids-foot">All classes run weekly for 2 hours, in small groups &middot; Times in Singapore time</p>
+          </div>
         </div>"""
 
 
