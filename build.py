@@ -450,8 +450,8 @@ def subject_cards(root=""):
           <a class="pass-stub" href="{root}classes/{x['slug']}.html" aria-label="View {x['name']}">
             <span class="pass-band"><span class="pass-kind">IB Diploma</span></span>
             <span class="pass-stub-body">
-              <span><span class="pass-label">Group</span><b>{code[x["slug"]]}</b></span>
               <span><span class="pass-label">Subject</span><b class="pass-stub-subject">{STUB_NAMES.get(x['slug'], x['name'])}</b></span>
+              <span><span class="pass-label">Group</span><b class="pass-stub-group">{code[x["slug"]]}</b></span>
               <span class="more">View subject</span>
             </span>
           </a>
