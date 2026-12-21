@@ -539,7 +539,10 @@ def subject_page(x):
     <h1>{x['name']}</h1>
     {pills()}
     <p class="lede">{x['intro']}</p>
-    <div class="actions"><a class="btn" href="{whatsapp_link(x['name'])}">Enquire on WhatsApp</a><a class="btn btn--ghost" href="#slots">See class slots</a></div>
+    <div class="actions"><a class="btn" href="{whatsapp_link(x['name'])}">Enquire on WhatsApp</a></div>
+    <div class="head-slots" id="slots">
+      {slots_html(x)}
+    </div>
   </div>
 </section>
 
@@ -566,19 +569,6 @@ def subject_page(x):
         </table>
       </div>
       <p class="small" style="margin-top: 1.2rem;">{x['note']}</p>
-    </div>
-  </div>
-</section>
-
-<section class="band band--linen" id="slots">
-  <div class="wrap cols">
-    <p class="label">Class slots</p>
-    <div>
-      <div class="band-head">
-        <h2>When classes run</h2>
-      </div>
-      {slots_html(x)}
-      <div class="actions" style="margin-top: 1.6rem;"><a class="btn" href="{whatsapp_link(x['name'])}">Enquire on WhatsApp</a></div>
     </div>
   </div>
 </section>
