@@ -408,6 +408,19 @@ def home_subjects():
 </section>"""
 
 
+# Short subject names for the boarding-pass stubs, like an airline destination
+STUB_NAMES = {
+    "english-language-literature": "Lang &amp; Lit",
+    "english-literature": "Literature",
+    "business-management": "Business",
+    "economics": "Economics",
+    "geography": "Geography",
+    "psychology": "Psychology",
+    "maths-analysis-approaches": "Maths AA",
+    "maths-applications-interpretation": "Maths AI",
+}
+
+
 def subject_cards(root=""):
     out = []
     for gid, num, gname in GROUPS:
@@ -438,7 +451,7 @@ def subject_cards(root=""):
             <span class="pass-band"><span class="pass-kind">IB Diploma</span></span>
             <span class="pass-stub-body">
               <span><span class="pass-label">Group</span><b>{code[x["slug"]]}</b></span>
-              <span><span class="pass-label">Level</span><b>SL / HL</b></span>
+              <span><span class="pass-label">Subject</span><b class="pass-stub-subject">{STUB_NAMES.get(x['slug'], x['name'])}</b></span>
               <span class="more">View subject</span>
             </span>
           </a>
