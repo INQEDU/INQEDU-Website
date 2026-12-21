@@ -410,7 +410,7 @@ def home_subjects():
 
 # Short subject names for the boarding-pass stubs, like an airline destination
 STUB_NAMES = {
-    "english-language-literature": "Lang &amp; Lit",
+    "english-language-literature": "Lang Lit",
     "english-literature": "Literature",
     "business-management": "Business",
     "economics": "Economics",
