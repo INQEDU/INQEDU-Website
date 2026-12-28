@@ -530,7 +530,7 @@ def slots_html(x, root="../"):
               <tbody>{rows}{blanks}
               </tbody>
             </table>
-            <div class="fids-foot"><span data-fids-date>&nbsp;</span><span data-fids-clock>&nbsp;</span><span class="fids-welcome">Welcome to Ink &amp; Quill &middot; 2-hour weekly classes</span></div>
+            <div class="fids-foot"><span data-fids-date>&nbsp;</span><span data-fids-clock>&nbsp;</span></div>
           </div>
         </div>"""
 
