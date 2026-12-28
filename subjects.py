@@ -47,7 +47,7 @@ SUBJECTS = [
         "note": "Timings and weightings follow the current English A: Language and Literature subject guide.",
         "slots": [
             {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "group": "SJI", "tutor": "Tr Lucas", "status": "Few seats left"},
-            {"day": "Wednesday", "start": "19:00", "end": "21:00", "level": "", "year": "", "group": "SJI", "tutor": "Tr Lucas", "status": "Few seats left"},
+            {"day": "Wednesday", "start": "19:00", "end": "21:00", "level": "SL", "year": "Year 6", "group": "SJI", "tutor": "Tr Lucas", "status": "Few seats left"},
         ],
     },
     {
