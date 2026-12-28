@@ -175,6 +175,10 @@ p { margin: 0; }
 .poem mark[data-n="1"] { animation-delay: 0.35s; }
 .poem mark[data-n="2"] { animation-delay: 0.85s; }
 .poem mark[data-n="3"] { animation-delay: 1.35s; }
+.poem--summary mark[data-n="3"] { animation-delay: 0.35s; }
+.poem--summary mark[data-n="4"] { animation-delay: 0.85s; }
+/* our own description of lines we do not quote: upright, so it does not read as the poem */
+.poem--summary, .poem--summary p { font-style: normal; }
 .poem mark::after { content: attr(data-n); font-family: var(--body); font-style: normal; font-weight: 700; font-size: 0.58em; vertical-align: super; margin-left: 0.15em; color: var(--umber); }
 .poem mark.is-active { background-color: var(--sand); }
 @keyframes underline { from { background-size: 0 0.36em; } }
