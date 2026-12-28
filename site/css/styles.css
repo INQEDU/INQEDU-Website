@@ -613,7 +613,8 @@ textarea { min-height: 150px; resize: vertical; }
 .fids-time { width: 1%; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .fids-class img { display: inline-block; height: 18px; width: auto; vertical-align: -3px; margin-right: 8px; background: #FFFFFF; border-radius: 2px; padding: 1px 3px; }
 .fids-code { width: 1%; font-variant-numeric: tabular-nums; }
-.fids-group { width: 1%; padding-right: 28px !important; }
+/* Class, Group, Tutor and Code share the middle of the board equally */
+.fids-table td.fids-class, .fids-table td.fids-group, .fids-table td.fids-tutor, .fids-table td.fids-code { width: 19%; }
 .fids-table td.fids-day, .fids-table th:nth-child(6) { width: 1%; padding: 0 8px; text-align: center; background: #F5C400; color: #111; font-size: 0.85rem; border-bottom-color: #D9AD00; }
 .fids-table th:nth-child(6) { background: #D9AD00; }
 .fids-status { width: 1%; padding: 0 !important; }
