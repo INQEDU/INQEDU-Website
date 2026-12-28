@@ -638,12 +638,13 @@ READINGS = [
         "label": "IB Paper 1, November 2026",
         "verse": [
             'She <mark data-n="1">hated</mark> anything <mark data-n="2">caged</mark>, fish particularly,',
-            'Fish <mark data-n="2">caged</mark> in glass boxes, ponds, <mark data-n="3">whatever</mark>;',
+            'Fish <mark data-n="2">caged</mark> in <mark data-n="3">glass boxes, ponds</mark>, whatever;',
         ],
         "notes": [
-            ("hated.", "Not &ldquo;disliked&rdquo;. The poem opens on raw feeling, before we even know who she is."),
-            ("caged, twice.", "The word returns as the list grows, so confinement seems to be everywhere she looks."),
-            ("whatever.", "She cannot be bothered to finish the list. Her impatience hints at a longing for freedom the rest of the poem sets loose."),
+            ("Emphatic diction:", "the woman&rsquo;s intense aversion to confinement, reflecting her deep appreciation for freedom."),
+            ("Repetition", "of &ldquo;caged&rdquo;."),
+            ("Physical confinement", "= human oppression and deprivation of freedom."),
+            ("Juxtaposition:", "restrictive captivity vs boundless freedom, represented by the sea."),
         ],
         "source": "Jack Mapanje, &ldquo;The Seashells of Bridlington North Beach&rdquo;, lines 1&ndash;2",
     },
