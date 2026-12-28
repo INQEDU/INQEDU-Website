@@ -613,8 +613,9 @@ textarea { min-height: 150px; resize: vertical; }
 .fids-time { width: 1%; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .fids-class img { display: inline-block; height: 18px; width: auto; vertical-align: -3px; margin-right: 8px; background: #FFFFFF; border-radius: 2px; padding: 1px 3px; }
 .fids-code { width: 1%; font-variant-numeric: tabular-nums; }
-.fids-table td.fids-day, .fids-table th:nth-child(5) { width: 1%; padding: 0 8px; text-align: center; background: #F5C400; color: #111; font-size: 0.85rem; border-bottom-color: #D9AD00; }
-.fids-table th:nth-child(5) { background: #D9AD00; }
+.fids-group { width: 1%; padding-right: 28px !important; }
+.fids-table td.fids-day, .fids-table th:nth-child(6) { width: 1%; padding: 0 8px; text-align: center; background: #F5C400; color: #111; font-size: 0.85rem; border-bottom-color: #D9AD00; }
+.fids-table th:nth-child(6) { background: #D9AD00; }
 .fids-status { width: 1%; padding: 0 !important; }
 .fids-tag { display: block; white-space: nowrap; min-width: 118px; height: 38px; line-height: 38px; padding: 0 10px; font-size: 0.88rem; font-weight: 700; color: #FFFFFF; text-align: center; }
 .fids-tag--open { background: #1F6FD1; }
@@ -631,10 +632,11 @@ textarea { min-height: 150px; resize: vertical; }
   .fids-icon svg { width: 28px; height: 28px; }
   .fids-table thead, .fids-table tr.fids-blank { display: none; }
   .fids-table, .fids-table tbody { display: block; }
-  .fids-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr) max-content; grid-template-areas: "time class day" "code tutor status"; align-items: center; border-bottom: 1px solid #1E1E1E; }
+  .fids-table tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) max-content; grid-template-areas: "time class class day" "code group tutor status"; align-items: center; border-bottom: 1px solid #1E1E1E; }
   .fids-table td { height: 34px; border: 0; padding: 0 10px; font-size: 0.9rem; min-width: 0; width: auto !important; }
   .fids-time { grid-area: time; } .fids-class { grid-area: class; overflow: hidden; text-overflow: ellipsis; }
   .fids-tutor { grid-area: tutor; color: #DADADA !important; font-size: 0.82rem !important; }
+  .fids-group { grid-area: group; color: #DADADA !important; font-size: 0.82rem !important; }
   .fids-code { grid-area: code; color: #DADADA !important; font-size: 0.82rem !important; }
   .fids-table td.fids-day { grid-area: day; height: 34px; line-height: 34px; justify-self: stretch; }
   .fids-status { grid-area: status; }

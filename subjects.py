@@ -5,8 +5,10 @@ Each subject gets its own page at site/classes/<slug>.html.
 TO ADD CLASS SLOTS: find the subject below and add lines to its "slots" list, like this:
 
     "slots": [
-        {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "tutor": "Tr Lucas", "status": "Few seats left"},
+        {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "group": "SJI", "tutor": "Tr Lucas", "status": "Few seats left"},
     ],
+
+"group" is the class group shown in its own column (for example a school, such as SJI).
 
 They appear on the subject page as an airport-style flight information board.
 "status" is shown as a coloured tag: anything with "open" is green, "few", "last" or
@@ -44,7 +46,7 @@ SUBJECTS = [
         ],
         "note": "Timings and weightings follow the current English A: Language and Literature subject guide.",
         "slots": [
-            {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "tutor": "Tr Lucas", "status": "Few seats left"},
+            {"day": "Saturday", "start": "15:00", "end": "17:00", "level": "SL", "year": "Year 6", "group": "SJI", "tutor": "Tr Lucas", "status": "Few seats left"},
         ],
     },
     {

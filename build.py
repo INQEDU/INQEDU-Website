@@ -507,13 +507,14 @@ def slots_html(x, root="../"):
               <tr>
                 <td class="fids-time"><span class="sr-only">{sl.get('day', '')}, </span>{start}<span class="sr-only"> to {end}</span></td>
                 <td class="fids-class"><img src="{root}assets/emblem.png" alt="" width="196" height="240">{klass}</td>
+                <td class="fids-group">{sl.get('group', '')}</td>
                 <td class="fids-tutor">{sl.get('tutor', '')}</td>
                 <td class="fids-code">{BOARD_CODES.get(x["slug"], code)}-{n:02d}</td>
                 <td class="fids-day" aria-hidden="true">{day}</td>
                 <td class="fids-status"><span class="fids-tag fids-tag--{status_tone(sl.get('status', ''))}">{sl.get('status', '')}</span></td>
               </tr>"""
     # a few empty board rows, as on a real departures screen
-    blanks = "".join('\n              <tr class="fids-blank" aria-hidden="true"><td></td><td></td><td></td><td></td><td class="fids-day"></td><td></td></tr>'
+    blanks = "".join('\n              <tr class="fids-blank" aria-hidden="true"><td></td><td></td><td></td><td></td><td></td><td class="fids-day"></td><td></td></tr>'
                      for _ in range(max(0, 4 - len(x["slots"]))))
     return f"""<div class="fids" role="region" aria-label="Class schedule for {x['name']}">
           <div class="fids-top">
@@ -525,7 +526,7 @@ def slots_html(x, root="../"):
             <div class="fids-panel-head"><span>{gname}</span><span class="fids-dep">Weekly Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zM22.1 9.5c-.2-.8-1-1.3-1.8-1.1L15 9.8 8.1 3.4 6.2 3.9l4.1 7.2-5 1.3-2-1.6-1.4.4 1.8 3.2.8 1.3 1.6-.4 5.3-1.4 4.4-1.2 5.3-1.4c.8-.2 1.3-1.1 1.1-1.9z"/></svg></span></div>
             <table class="fids-table">
               <caption class="sr-only">{x['name']} weekly classes</caption>
-              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Tutor</th><th scope="col">Code</th><th scope="col"><span class="sr-only">Day</span></th><th scope="col">Remarks</th></tr></thead>
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Tutor</th><th scope="col">Code</th><th scope="col"><span class="sr-only">Day</span></th><th scope="col">Remarks</th></tr></thead>
               <tbody>{rows}{blanks}
               </tbody>
             </table>
