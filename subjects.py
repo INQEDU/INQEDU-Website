@@ -70,7 +70,9 @@ SUBJECTS = [
             ("HL Essay", "Essay of 1,200 to 1,500 words on one work", "Not taken", "20%"),
         ],
         "note": "Timings and weightings follow the current English A: Literature subject guide.",
-        "slots": [],
+        "slots": [
+            {"day": "Saturday", "start": "13:00", "end": "15:00", "level": "SL", "year": "Year 6", "group": "SJI", "tutor": "Tr Lucas", "status": "Open"},
+        ],
     },
     {
         "slug": "business-management",

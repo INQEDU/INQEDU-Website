@@ -522,6 +522,7 @@ def tutor_link(label, root="../"):
 # Subjects not listed here fall back to their boarding-pass code (1B-01 ...).
 BOARD_CODES = {
     "english-language-literature": "LL",
+    "english-literature": "LT",
 }
 
 
