@@ -647,18 +647,6 @@ READINGS = [
         "source": "Jack Mapanje, &ldquo;The Seashells of Bridlington North Beach&rdquo;, lines 1&ndash;2",
     },
     {
-        # Continuation of the reading above. The poem is under copyright, so
-        # lines 3-4 are described in our own words, not quoted.
-        "label": "IB Paper 1, November 2026, continued",
-        "summary": 'In the next two lines, she links tanks and ponds to <mark data-n="3">human captivity</mark>. Then the poem turns, and <mark data-n="4">open space</mark> comes into sight.',
-        "first_note": 3,
-        "notes": [
-            ("Physical confinement", "= human oppression and deprivation of freedom."),
-            ("Juxtaposition:", "restrictive captivity vs boundless freedom, represented by the sea."),
-        ],
-        "source": "Jack Mapanje, &ldquo;The Seashells of Bridlington North Beach&rdquo;, lines 3&ndash;4, in our own words",
-    },
-    {
         "label": "Poetry",
         "verse": [
             '<mark data-n="1">&ldquo;Hope&rdquo;</mark> is the <mark data-n="2">thing with feathers</mark> &mdash;',
@@ -701,20 +689,16 @@ def reading_body(r, focusable=True):
     if "verse" in r:
         text = '<blockquote class="poem">\n' + "\n".join(
             f'            <span class="line">{line}</span>' for line in r["verse"]) + "\n          </blockquote>"
-    elif "summary" in r:
-        text = f'<div class="poem poem--prose poem--summary"><p>{r["summary"]}</p></div>'
     else:
         text = f'<blockquote class="poem poem--prose"><p>{r["prose"]}</p></blockquote>'
     tab = ' tabindex="0"' if focusable else ""
-    first = r.get("first_note", 1)
-    start = f' start="{first}" style="counter-reset: note {first - 1}"' if first > 1 else ""
     notes = "\n".join(
         f'            <li data-n="{n}"{tab}><span><strong>{t}</strong> {body}</span></li>'
-        for n, (t, body) in enumerate(r["notes"], first))
+        for n, (t, body) in enumerate(r["notes"], 1))
     return f'''
           <span class="label">A close reading &middot; {r["label"]}</span>
           {text}
-          <ol class="notes"{start}>
+          <ol class="notes">
 {notes}
           </ol>
           <p class="source">{r["source"]}</p>
