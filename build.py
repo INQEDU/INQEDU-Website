@@ -482,6 +482,13 @@ def status_tone(status):
     return "info"
 
 
+# Class codes on the flight information boards, like a flight number (LL-01).
+# Subjects not listed here fall back to their boarding-pass code (1B-01 ...).
+BOARD_CODES = {
+    "english-language-literature": "LL",
+}
+
+
 def slots_html(x, root="../"):
     if not x["slots"]:
         return """<div class="slots-empty">
@@ -501,7 +508,7 @@ def slots_html(x, root="../"):
                 <td class="fids-time"><span class="sr-only">{sl.get('day', '')}, </span>{start}<span class="sr-only"> to {end}</span></td>
                 <td class="fids-class"><img src="{root}assets/emblem.png" alt="" width="196" height="240">{klass}</td>
                 <td class="fids-tutor">{sl.get('tutor', '')}</td>
-                <td class="fids-code">{code}-{n:02d}</td>
+                <td class="fids-code">{BOARD_CODES.get(x["slug"], code)}-{n:02d}</td>
                 <td class="fids-day" aria-hidden="true">{day}</td>
                 <td class="fids-status"><span class="fids-tag fids-tag--{status_tone(sl.get('status', ''))}">{sl.get('status', '')}</span></td>
               </tr>"""
