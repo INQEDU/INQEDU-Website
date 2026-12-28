@@ -578,8 +578,9 @@ def subject_page(x):
     rows = "".join(
         f'<tr><th scope="row">{c}</th><td>{w}</td><td>{sl}</td><td>{hl}</td></tr>'
         for c, w, sl, hl in x["assessment"])
-    return f"""<section class="page-head">
+    return f"""<section class="page-head page-head--subject">
   <div class="wrap">
+    <a class="back-btn" href="../classes.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2.5 8H14"/></svg>Back to classes</a>
     <p class="label"><a href="../classes.html">Classes</a> &nbsp;/&nbsp; {group[1]}: {group[2]}</p>
     <h1>{x['name']}</h1>
     {pills()}

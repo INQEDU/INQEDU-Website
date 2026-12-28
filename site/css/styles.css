@@ -651,3 +651,11 @@ textarea { min-height: 150px; resize: vertical; }
   .fids-tag { min-width: 0; height: 34px; line-height: 34px; font-size: 0.78rem; }
   .fids-welcome { display: none; }
 }
+
+/* Subject pages: back button at the top left, above the breadcrumb */
+.page-head--subject { padding-top: clamp(20px, 2.4vw, 32px); }
+.back-btn { display: inline-flex; align-self: flex-start; justify-self: start; align-items: center; gap: 10px; min-height: 44px; margin-bottom: clamp(8px, 1.2vw, 18px); padding: 0 18px 0 14px; border: 1px solid var(--sand); border-radius: 2px; background: transparent; color: var(--ink); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.back-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.back-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.back-btn:hover svg { transform: translateX(-3px); }
+.back-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
