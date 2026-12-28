@@ -167,6 +167,15 @@
         });
         pause.title = "Pause";
       }
+      // next button: go on now; the 15 seconds start again unless paused
+      var nextReading = reading.querySelector(".reading-next");
+      if (nextReading) {
+        nextReading.addEventListener("click", function () {
+          show((current + 1) % items.length);
+          clearInterval(timer);
+          if (!pause || pause.getAttribute("aria-pressed") !== "true") start();
+        });
+      }
     }
   }
 

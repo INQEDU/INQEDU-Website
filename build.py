@@ -722,6 +722,9 @@ def reading_card():
             '        <button class="reading-pause" type="button" aria-pressed="false" aria-label="Pause the readings">'
             '<svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.6"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.6"/></svg>'
             '<svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>'
+            '</button>'
+            '<button class="reading-pause reading-next" type="button" aria-label="Next reading" title="Next">'
+            '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.7v10.6a.6.6 0 0 0 .95.5l7.2-5.3a.6.6 0 0 0 0-1L3.95 2.2A.6.6 0 0 0 3 2.7z"/><rect x="11.6" y="2.3" width="2" height="11.4" rx="0.6"/></svg>'
             '</button>\n'
             '        <div class="reading-items">\n' + "\n".join(items) + "\n"
             '        </div>\n      </figure>\n    </div>')
