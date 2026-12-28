@@ -619,7 +619,7 @@ textarea { min-height: 150px; resize: vertical; }
 .fids-table th:nth-child(6) { background: #D9AD00; }
 .fids-status { width: 1%; padding: 0 !important; }
 .fids-tag { display: block; white-space: nowrap; min-width: 118px; height: 38px; line-height: 38px; padding: 0 10px; font-size: 0.88rem; font-weight: 700; color: #FFFFFF; text-align: center; }
-.fids-tag--open { background: #1F6FD1; }
+.fids-tag--open { background: #23834A; }
 .fids-tag--few { background: #F07A14; }
 .fids-tag--full { background: #D6262B; }
 .fids-tag--info { background: #6B6F76; }
