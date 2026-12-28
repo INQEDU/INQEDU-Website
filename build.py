@@ -526,11 +526,6 @@ BOARD_CODES = {
 
 
 def slots_html(x, root="../"):
-    if not x["slots"]:
-        return """<div class="slots-empty">
-          <p><strong>Class times for this subject will be posted here soon.</strong></p>
-          <p>Message us on WhatsApp and we will tell you the current timetable and whether places are available.</p>
-        </div>"""
     code = subject_code(x)
     gname = next(g[1] for g in GROUPS if g[0] == x["group"])
     rows = ""
@@ -558,7 +553,7 @@ def slots_html(x, root="../"):
     # a few empty board rows, as on a real departures screen
     blanks = "".join('\n              <tr class="fids-blank" aria-hidden="true"><td></td><td></td><td></td><td></td><td></td><td class="fids-day"></td><td></td></tr>'
                      for _ in range(max(0, 4 - len(x["slots"]))))
-    return f"""<div class="fids" role="region" aria-label="Class schedule for {x['name']}">
+    return f"""<div class="fids{"" if x["slots"] else " fids--empty"}" role="region" aria-label="Class schedule for {x['name']}">
           <div class="fids-top">
             <span class="fids-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M27 21.5v-2l-6.5-4.2V10.5a1.5 1.5 0 0 0-3 0v4.8L11 19.5v2l6.5-2v4.6l-1.8 1.3V27l3.3-.9 3.3.9v-1.6l-1.8-1.3v-4.6z" transform="rotate(-45 19 19) translate(0 1)"/><circle cx="30.5" cy="30.5" r="5.5" fill="#111"/><path d="M30.5 28v.2M30.5 29.6v3.4" stroke="#F5C400" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             <span class="fids-title">Class Information</span>
@@ -567,7 +562,7 @@ def slots_html(x, root="../"):
           <div class="fids-panel">
             <div class="fids-panel-head"><span>{gname}</span><span class="fids-dep">Weekly Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zM22.1 9.5c-.2-.8-1-1.3-1.8-1.1L15 9.8 8.1 3.4 6.2 3.9l4.1 7.2-5 1.3-2-1.6-1.4.4 1.8 3.2.8 1.3 1.6-.4 5.3-1.4 4.4-1.2 5.3-1.4c.8-.2 1.3-1.1 1.1-1.9z"/></svg></span></div>
             <table class="fids-table">
-              <caption class="sr-only">{x['name']} weekly classes</caption>
+              <caption class="sr-only">{x['name']} weekly classes{"" if x["slots"] else ": no class times posted yet"}</caption>
               <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Tutor</th><th scope="col">Code</th><th scope="col"><span class="sr-only">Day</span></th><th scope="col">Remarks</th></tr></thead>
               <tbody>{rows}{blanks}
               </tbody>

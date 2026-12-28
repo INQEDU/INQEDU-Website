@@ -636,6 +636,9 @@ textarea { min-height: 150px; resize: vertical; }
   .fids-icon { width: 34px; height: 34px; flex-basis: 34px; }
   .fids-icon svg { width: 28px; height: 28px; }
   .fids-table thead, .fids-table tr.fids-blank { display: none; }
+  /* a board with no classes yet keeps its empty rows on phones */
+  .fids--empty .fids-table tr.fids-blank { display: block; height: 40px; }
+  .fids--empty .fids-blank td { display: none; }
   .fids-table, .fids-table tbody { display: block; }
   .fids-table tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) max-content; grid-template-areas: "time class class day" "code group tutor status"; align-items: center; border-bottom: 1px solid #1E1E1E; }
   .fids-table td { height: 34px; border: 0; padding: 0 10px; font-size: 0.9rem; min-width: 0; width: auto !important; }
