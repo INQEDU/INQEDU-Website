@@ -4,6 +4,7 @@ Run:  python3 build.py
 Edit the page text below, or add a guide to GUIDES, then run again.
 The header and footer are defined once here so every page stays in step.
 """
+import re
 from pathlib import Path
 
 from subjects import GROUPS, SUBJECTS
@@ -482,6 +483,41 @@ def status_tone(status):
     return "info"
 
 
+# ------------------------------------------------------------------ Tutor
+# One entry per tutor. Add another dict to show a second profile below the first.
+TUTORS = [
+    {
+        "name": "Lucas",
+        "role": "Co-founder, Head Tutor",
+        "photo": "assets/photos/tutor-lucas.jpg",
+        "photo_alt": "Lucas crouching beside an alpaca on a sunny field",
+        "qualifications": [
+            "44/45 IB, A for TOK &amp; EE, average score of 84%",
+            "3 years of teaching experience, over 60 students taught",
+            "Offered MOE Teaching Scholar",
+            "Medical Student pursuing M.B.B.S",
+            "Author of Literature Ten-year-series (MOE Authorised, Publishing in 2027)",
+        ],
+        "about": [
+            "Lucas is an exceptional tutor that believes in the potential of every student. As someone who hated literature many moons ago, he relates to the pertinent struggle and perceived inaccessibility of this harrowing subject. Lucas teaches by making literature less daunting, showing how it exists in everyday life. He also simplifies essay structures, streamlining the writing process for exams. Many of his students eventually realise that they already have an innate ability to analyse texts, thereby allowing them to appreciate and understand literature on a deeper level.",
+        ],
+        "quote": "Most teachers teach subjects, I teach students. Beyond working towards a 7, I make sure my students leave with a newfound love for literature and a robust foundation built through confidence.",
+    },
+]
+
+
+def tutor_anchor(name):
+    return "tutor-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def tutor_link(label, root="../"):
+    """Link a tutor's name on the class board to their profile, when one exists."""
+    for t in TUTORS:
+        if re.search(r"\b" + re.escape(t["name"]) + r"\b", label, re.I):
+            return f'<a class="fids-link" href="{root}tutor.html#{tutor_anchor(t["name"])}">{label}</a>'
+    return label
+
+
 # Class codes on the flight information boards, like a flight number (LL-01).
 # Subjects not listed here fall back to their boarding-pass code (1B-01 ...).
 BOARD_CODES = {
@@ -498,7 +534,13 @@ def slots_html(x, root="../"):
     code = subject_code(x)
     gname = next(g[1] for g in GROUPS if g[0] == x["group"])
     rows = ""
-    for n, sl in enumerate(x["slots"], 1):
+    # board order: Monday first, then by start time; each class keeps the
+    # number it was given by its position in subjects.py (LL-01, LL-02 ...)
+    week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+    ordered = sorted(enumerate(x["slots"], 1),
+                     key=lambda ns: (week.index(ns[1].get("day", "")[:3].lower()) if ns[1].get("day", "")[:3].lower() in week else 7,
+                                     ns[1].get("start", "")))
+    for n, sl in ordered:
         start = sl.get("start", "").replace(":", "")
         end = sl.get("end", "").replace(":", "")
         klass = " &middot; ".join(v for v in (sl.get("level", ""), sl.get("year", "")) if v)
@@ -508,7 +550,7 @@ def slots_html(x, root="../"):
                 <td class="fids-time"><span class="sr-only">{sl.get('day', '')}, </span>{start}<span class="sr-only"> to {end}</span></td>
                 <td class="fids-class"><img src="{root}assets/emblem.png" alt="" width="196" height="240">{klass}</td>
                 <td class="fids-group">{sl.get('group', '')}</td>
-                <td class="fids-tutor">{sl.get('tutor', '')}</td>
+                <td class="fids-tutor">{tutor_link(sl.get('tutor', ''), root)}</td>
                 <td class="fids-code">{BOARD_CODES.get(x["slug"], code)}-{n:02d}</td>
                 <td class="fids-day" aria-hidden="true">{day}</td>
                 <td class="fids-status"><span class="fids-tag fids-tag--{status_tone(sl.get('status', ''))}">{sl.get('status', '')}</span></td>
@@ -939,27 +981,6 @@ else:
     (OUT / "guides.html").unlink(missing_ok=True)
     shutil.rmtree(OUT / "guides", ignore_errors=True)
 
-# ------------------------------------------------------------------ Tutor
-# One entry per tutor. Add another dict to show a second profile below the first.
-TUTORS = [
-    {
-        "name": "Lucas",
-        "role": "Co-founder, Head Tutor",
-        "photo": "assets/photos/tutor-lucas.jpg",
-        "photo_alt": "Lucas crouching beside an alpaca on a sunny field",
-        "qualifications": [
-            "44/45 IB, A for TOK &amp; EE, average score of 84%",
-            "3 years of teaching experience, over 60 students taught",
-            "Offered MOE Teaching Scholar",
-            "Medical Student pursuing M.B.B.S",
-            "Author of Literature Ten-year-series (MOE Authorised, Publishing in 2027)",
-        ],
-        "about": [
-            "Lucas is an exceptional tutor that believes in the potential of every student. As someone who hated literature many moons ago, he relates to the pertinent struggle and perceived inaccessibility of this harrowing subject. Lucas teaches by making literature less daunting, showing how it exists in everyday life. He also simplifies essay structures, streamlining the writing process for exams. Many of his students eventually realise that they already have an innate ability to analyse texts, thereby allowing them to appreciate and understand literature on a deeper level.",
-        ],
-        "quote": "Most teachers teach subjects, I teach students. Beyond working towards a 7, I make sure my students leave with a newfound love for literature and a robust foundation built through confidence.",
-    },
-]
 
 
 def tutor_profiles():
@@ -972,7 +993,7 @@ def tutor_profiles():
           <p>&ldquo;{t['quote']}&rdquo;</p>
           <cite>{t['name']}</cite>
         </blockquote>""" if t.get("quote") else ""
-        out.append(f"""<article class="tutor">
+        out.append(f"""<article class="tutor" id="{tutor_anchor(t['name'])}">
       <div class="tutor-top">
         <figure class="tutor-photo"><img src="{t['photo']}" alt="{t['photo_alt']}" width="1000" height="1000"></figure>
         <div class="tutor-side">

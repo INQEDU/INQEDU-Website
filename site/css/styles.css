@@ -624,6 +624,10 @@ textarea { min-height: 150px; resize: vertical; }
 .fids-tag--full { background: #D6262B; }
 .fids-tag--info { background: #6B6F76; }
 .fids-blank td { background: #050505; }
+.fids-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.45); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.fids-link:hover { color: #F5C400; text-decoration-color: #F5C400; }
+.fids-link:focus-visible { outline: 2px solid #F5C400; outline-offset: 2px; }
+.tutor { scroll-margin-top: 100px; }
 .fids-foot { display: flex; gap: 16px; align-items: center; padding: 6px 12px; background: #1A1A1A; color: #FFFFFF; font-size: 0.8rem; border-top: 1px solid #2A2A2A; }
 .fids-welcome { margin-left: auto; color: #DADADA; }
 @container (max-width: 620px) {
