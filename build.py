@@ -531,29 +531,34 @@ def slots_html(x, root="../"):
     gname = next(g[1] for g in GROUPS if g[0] == x["group"])
     rows = ""
     # board order: Monday first, then by start time; each class keeps the
-    # number it was given by its position in subjects.py (LL-01, LL-02 ...)
+    # number it was given by its position in subjects.py (LL01, LL02 ...)
     week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
     ordered = sorted(enumerate(x["slots"], 1),
                      key=lambda ns: (week.index(ns[1].get("day", "")[:3].lower()) if ns[1].get("day", "")[:3].lower() in week else 7,
                                      ns[1].get("start", "")))
+    current_day, days = None, 0
     for n, sl in ordered:
         start = sl.get("start", "").replace(":", "")
         end = sl.get("end", "").replace(":", "")
         klass = " &middot; ".join(v for v in (sl.get("level", ""), sl.get("year", "")) if v)
-        day = sl.get("day", "")[:3]
+        # classes sit under a header bar for their day
+        if sl.get("day", "") != current_day:
+            current_day = sl.get("day", "")
+            days += 1
+            rows += f"""
+              <tr class="fids-dayrow"><th scope="colgroup" colspan="6">{current_day}</th></tr>"""
         rows += f"""
               <tr>
-                <td class="fids-time"><span class="sr-only">{sl.get('day', '')}, </span>{start}<span class="sr-only"> to {end}</span></td>
+                <td class="fids-time">{start}<span class="sr-only"> to {end}</span></td>
                 <td class="fids-class"><img src="{root}assets/emblem.png" alt="" width="196" height="240">{klass}</td>
                 <td class="fids-group">{sl.get('group', '')}</td>
                 <td class="fids-tutor">{tutor_link(sl.get('tutor', ''), root)}</td>
-                <td class="fids-code">{BOARD_CODES.get(x["slug"], code)}-{n:02d}</td>
-                <td class="fids-day" aria-hidden="true">{day}</td>
+                <td class="fids-code">{BOARD_CODES.get(x["slug"], code + "-")}{n:02d}</td>
                 <td class="fids-status"><span class="fids-tag fids-tag--{status_tone(sl.get('status', ''))}">{sl.get('status', '')}</span></td>
               </tr>"""
     # a few empty board rows, as on a real departures screen
-    blanks = "".join('\n              <tr class="fids-blank" aria-hidden="true"><td></td><td></td><td></td><td></td><td></td><td class="fids-day"></td><td></td></tr>'
-                     for _ in range(max(0, 4 - len(x["slots"]))))
+    blanks = "".join('\n              <tr class="fids-blank" aria-hidden="true"><td></td><td></td><td></td><td></td><td class="fids-code"></td><td></td></tr>'
+                     for _ in range(max(0, 4 - len(x["slots"]) - days)))
     return f"""<div class="fids{"" if x["slots"] else " fids--empty"}" role="region" aria-label="Class schedule for {x['name']}">
           <div class="fids-top">
             <span class="fids-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M27 21.5v-2l-6.5-4.2V10.5a1.5 1.5 0 0 0-3 0v4.8L11 19.5v2l6.5-2v4.6l-1.8 1.3V27l3.3-.9 3.3.9v-1.6l-1.8-1.3v-4.6z" transform="rotate(-45 19 19) translate(0 1)"/><circle cx="30.5" cy="30.5" r="5.5" fill="#111"/><path d="M30.5 28v.2M30.5 29.6v3.4" stroke="#F5C400" stroke-width="1.6" stroke-linecap="round"/></svg></span>
@@ -564,7 +569,7 @@ def slots_html(x, root="../"):
             <div class="fids-panel-head"><span>{gname}</span><span class="fids-dep">Weekly Classes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zM22.1 9.5c-.2-.8-1-1.3-1.8-1.1L15 9.8 8.1 3.4 6.2 3.9l4.1 7.2-5 1.3-2-1.6-1.4.4 1.8 3.2.8 1.3 1.6-.4 5.3-1.4 4.4-1.2 5.3-1.4c.8-.2 1.3-1.1 1.1-1.9z"/></svg></span></div>
             <table class="fids-table">
               <caption class="sr-only">{x['name']} weekly classes{"" if x["slots"] else ": no class times posted yet"}</caption>
-              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Tutor</th><th scope="col">Code</th><th scope="col"><span class="sr-only">Day</span></th><th scope="col">Remarks</th></tr></thead>
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Group</th><th scope="col">Tutor</th><th scope="col">Code</th><th scope="col">Remarks</th></tr></thead>
               <tbody>{rows}{blanks}
               </tbody>
             </table>

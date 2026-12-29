@@ -612,11 +612,13 @@ textarea { min-height: 150px; resize: vertical; }
 .fids-table td { height: 38px; padding: 0 10px; font-size: 0.98rem; font-weight: 700; color: #FFFFFF; border-bottom: 1px solid #1E1E1E; white-space: nowrap; vertical-align: middle; }
 .fids-time { width: 1%; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .fids-class img { display: inline-block; height: 18px; width: auto; vertical-align: -3px; margin-right: 8px; background: #FFFFFF; border-radius: 2px; padding: 1px 3px; }
-.fids-code { width: 1%; font-variant-numeric: tabular-nums; }
 /* Class, Group, Tutor and Code share the middle of the board equally */
-.fids-table td.fids-class, .fids-table td.fids-group, .fids-table td.fids-tutor, .fids-table td.fids-code { width: 19%; }
-.fids-table td.fids-day, .fids-table th:nth-child(6) { width: 1%; padding: 0 8px; text-align: center; background: #F5C400; color: #111; font-size: 0.85rem; border-bottom-color: #D9AD00; }
-.fids-table th:nth-child(6) { background: #D9AD00; }
+.fids-table td.fids-class, .fids-table td.fids-group, .fids-table td.fids-tutor { width: 24%; }
+.fids-table td.fids-code, .fids-table thead th:nth-child(5) { width: 1%; padding: 0 8px; text-align: center; background: #F5C400; color: #111; font-size: 0.85rem; border-bottom-color: #D9AD00; }
+.fids-table thead th:nth-child(5) { padding: 4px 8px; vertical-align: middle; background: #D9AD00; font-size: 0.7rem; font-weight: 700; }
+.fids-table td.fids-code { padding: 0 10px; font-variant-numeric: tabular-nums; }
+/* day header bar above each day's classes */
+.fids-table .fids-dayrow th { height: 32px; padding: 0 10px; vertical-align: middle; font-family: inherit; background: #2C2E32; color: #FFFFFF; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none; border-bottom: 1px solid #3A3C41; }
 .fids-status { width: 1%; padding: 0 !important; }
 .fids-tag { display: block; white-space: nowrap; min-width: 118px; height: 38px; line-height: 38px; padding: 0 10px; font-size: 0.88rem; font-weight: 700; color: #FFFFFF; text-align: center; }
 .fids-tag--open { background: #23834A; }
@@ -640,16 +642,22 @@ textarea { min-height: 150px; resize: vertical; }
   .fids--empty .fids-table tr.fids-blank { display: block; height: 40px; }
   .fids--empty .fids-blank td { display: none; }
   .fids-table, .fids-table tbody { display: block; }
-  .fids-table tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) max-content; grid-template-areas: "time class class day" "code group tutor status"; align-items: center; border-bottom: 1px solid #1E1E1E; }
+  .fids-table tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) max-content; grid-template-areas: "time class class code" "group tutor tutor status"; align-items: center; border-bottom: 1px solid #1E1E1E; }
   .fids-table td { height: 34px; border: 0; padding: 0 10px; font-size: 0.9rem; min-width: 0; width: auto !important; }
   .fids-time { grid-area: time; } .fids-class { grid-area: class; overflow: hidden; text-overflow: ellipsis; }
   .fids-tutor { grid-area: tutor; color: #DADADA !important; font-size: 0.82rem !important; }
   .fids-group { grid-area: group; color: #DADADA !important; font-size: 0.82rem !important; }
-  .fids-code { grid-area: code; color: #DADADA !important; font-size: 0.82rem !important; }
-  .fids-table td.fids-day { grid-area: day; height: 34px; line-height: 34px; justify-self: stretch; }
+  .fids-table td.fids-code { grid-area: code; height: 34px; line-height: 34px; justify-self: stretch; }
+  .fids-table tr.fids-dayrow { display: block; }
+  .fids-table .fids-dayrow th { display: block; height: 30px; line-height: 30px; }
   .fids-status { grid-area: status; }
   .fids-tag { min-width: 0; height: 34px; line-height: 34px; font-size: 0.78rem; }
   .fids-welcome { display: none; }
+}
+
+@container (max-width: 300px) {
+  .fids-table td { padding: 0 6px; }
+  .fids-class img { display: none; }
 }
 
 /* Subject pages: back button at the top left, above the breadcrumb */
